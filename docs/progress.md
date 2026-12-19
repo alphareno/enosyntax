@@ -13,15 +13,22 @@ Sumber: `docs/production-plan.md`. Status: todo / doing / done / blocked. Perbar
 - Menambah dependency baru (Playwright, test runner, dll) kutanyakan dulu per nama.
 - Q-konten: verifikasi snippet dianggap blocker rilis, sesuai urutan di rencana, sampai kamu bilang lain.
 
-## Pertanyaan terbuka yang memblokir
+## Keputusan pemilik (2026-12-19)
 
-- Q-repo: GitHub `alphareno`, GitHub `AlphaIsYour`, atau GitLab? Memblokir 1.3, 4.7.
-- Q-domain: sudah punya domain? Memblokir 4.6, 4.7, 5.2.
-- Q-konten: setuju verifikasi 435 snippet jadi blocker?
+- Q-repo: GitHub `alphareno/enosyntax` (nama baru, tanpa `02-`) jadi repo utama. GitLab `youralphatrial/enosyntax` jadi mirror. `AlphaIsYour` suspend, semua link ke sana diganti. Rename repo di GitHub dan GitLab dilakukan pemilik. Remote lokal diubah setelah rename.
+- Q-konten: keputusan diserahkan ke aku. Verifikasi seluruh 435 snippet tetap blocker, tanpa batas ukuran. Snippet yang tidak bisa diverifikasi otomatis diberi status di data, bukan disembunyikan.
+- Q-domain: belum ada. Domain disediakan pemilik setelah hasil lokal bagus. Sampai itu, `metadataBase` dibaca dari env `NEXT_PUBLIC_SITE_URL`.
+- Orientasi bisnis: ada placeholder slot iklan dan dashboard admin. Ini menambah scope di luar rencana awal (Q-scope berubah dari "tanpa backend"). Pemilik menyetujui dan mendelegasikan keputusan desain ke aku.
+- Eksekusi: paralel lewat subagent di git worktree terpisah, aku yang merge. Pemilik hanya ingin laporan akhir.
+- Batas yang tetap berlaku: tanpa push, tanpa deploy, tanpa hapus data atau branch.
+
+## Pertanyaan terbuka
+
+- Tidak ada yang memblokir.
 
 ## Fase 1: Fondasi
 
-- [ ] 1.1 Upgrade `next` dan `eslint-config-next` ke >= 16.5.3, `npm audit fix` (todo)
+- [x] 1.1 Upgrade `next` dan `eslint-config-next` ke >= 16.5.3, `npm audit fix` (done: audit 0 vuln, test+typecheck+lint+build lulus, next 16.5.3)
 - [ ] 1.2 Kunci Node 24 (`engines`, `.nvmrc`), betulkan CONTRIBUTING (todo)
 - [ ] 1.3 Pasang lagi CI (blocked: Q-repo)
 
