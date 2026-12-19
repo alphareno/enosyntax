@@ -4,13 +4,17 @@ import { languages } from "@/data/languages";
 import { categories } from "@/data/categories";
 import { ConceptCard } from "@/components/ConceptCard";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { getContentState } from "@/lib/content/config";
+import { isPublished, visible } from "@/lib/content/state";
 
 export const metadata: Metadata = {
   title: "Concepts",
   description: `Browse all programming concepts across ${languages.length} languages.`,
 };
 
-export default function ConceptsPage() {
+export default async function ConceptsPage() {
+  const state = await getContentState();
+  const shown = visible(state, "concept", concepts);
   const nonAlgoCategories = categories.filter((c) => c.id !== "algorithms");
 
   return (
@@ -21,7 +25,7 @@ export default function ConceptsPage() {
           Concepts
         </h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {concepts.length} programming fundamentals explained with examples in
+          {shown.length} programming fundamentals explained with examples in
           {languages.length} languages.
         </p>
       </div>
@@ -37,7 +41,7 @@ export default function ConceptsPage() {
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {cat.concepts.map((slug) => {
               const concept = concepts.find((c) => c.slug === slug);
-              if (!concept) return null;
+              if (!concept || !isPublished(state, "concept", slug)) return null;
               return <ConceptCard key={slug} concept={concept} />;
             })}
           </div>

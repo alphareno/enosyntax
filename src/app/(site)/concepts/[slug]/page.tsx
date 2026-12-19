@@ -7,6 +7,8 @@ import { LanguageTabs } from "@/components/LanguageTabs";
 import { InfoBox } from "@/components/InfoBox";
 import NextLink from "next/link";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { getContentState } from "@/lib/content/config";
+import { hiddenSlugs, isPublished } from "@/lib/content/state";
 
 export function generateStaticParams() {
   return concepts.map((c) => ({ slug: c.slug }));
@@ -19,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const concept = getConceptBySlug(slug);
-  if (!concept) return {};
+  if (!concept || !isPublished(await getContentState(), "concept", slug)) return {};
   return {
     title: concept.title,
     description: concept.description,
@@ -32,19 +34,20 @@ export default async function ConceptPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const state = await getContentState();
   const concept = getConceptBySlug(slug);
-  if (!concept) notFound();
+  if (!concept || !isPublished(state, "concept", slug)) notFound();
 
   const category = categories.find((c) => c.id === concept.category);
   const related = (concept.relatedConcepts || [])
     .map((s) => concepts.find((c) => c.slug === s))
-    .filter(Boolean);
+    .filter((c) => c && isPublished(state, "concept", c.slug));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex gap-8">
         <div className="hidden w-64 shrink-0 lg:block">
-          <Sidebar type="concepts" currentSlug={slug} />
+          <Sidebar type="concepts" currentSlug={slug} hiddenSlugs={hiddenSlugs(state, "concept")} />
           <AdSlot id="sidebar" className="mt-6" />
         </div>
 

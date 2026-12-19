@@ -14,8 +14,22 @@ import { concepts } from "@/data/concepts";
 import { algorithms } from "@/data/algorithms";
 import { languages } from "@/data/languages";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { ConceptCard } from "@/components/ConceptCard";
+import { AlgorithmCard } from "@/components/AlgorithmCard";
+import { getContentState } from "@/lib/content/config";
+import { isPublished, visible } from "@/lib/content/state";
 
-export default function Home() {
+export default async function Home() {
+  const state = await getContentState();
+  const shownConcepts = visible(state, "concept", concepts);
+  const shownAlgorithms = visible(state, "algorithm", algorithms);
+  const featured = state.featured.flatMap((f) => {
+    const item =
+      f.type === "concept"
+        ? concepts.find((c) => c.slug === f.slug)
+        : algorithms.find((a) => a.slug === f.slug);
+    return item ? [{ type: f.type, item }] : [];
+  });
   return (
     <div>
       <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 empty:hidden">
@@ -31,8 +45,8 @@ export default function Home() {
           <div className="mx-auto max-w-3xl text-center">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-sm font-medium text-violet-700 dark:border-violet-800 dark:bg-violet-950/50 dark:text-violet-300">
               <Code2 className="h-4 w-4" />
-              {concepts.length} concepts · {algorithms.length} algorithms ·{" "}
-              {languages.length} languages
+              {shownConcepts.length} concepts · {shownAlgorithms.length}{" "}
+              algorithms · {languages.length} languages
             </div>
 
             <h1 className="text-4xl font-bold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
@@ -43,9 +57,9 @@ export default function Home() {
             </h1>
 
             <p className="mt-6 text-lg leading-relaxed text-zinc-600 dark:text-zinc-400">
-              Choose a concept, then see how it works across{" "}
-              {languages.length} programming languages. From variables to
-              algorithms — everything you need to stop forgetting the basics.
+              Choose a concept, then see how it works across {languages.length}{" "}
+              programming languages. From variables to algorithms — everything
+              you need to stop forgetting the basics.
             </p>
 
             <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
@@ -62,12 +76,41 @@ export default function Home() {
                 className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-800"
               >
                 <Brain className="h-4 w-4" />
-                {algorithms.length} Must-Know Algorithms
+                {shownAlgorithms.length} Must-Know Algorithms
               </Link>
             </div>
           </div>
         </div>
       </section>
+
+      {featured.length > 0 && (
+        <section
+          aria-labelledby="featured-heading"
+          className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 sm:pt-20"
+        >
+          <h2
+            id="featured-heading"
+            className="text-2xl font-bold text-zinc-900 sm:text-3xl dark:text-white"
+          >
+            Featured
+          </h2>
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featured.map((f) =>
+              f.type === "concept" ? (
+                <ConceptCard
+                  key={`c-${f.item.slug}`}
+                  concept={f.item as (typeof concepts)[number]}
+                />
+              ) : (
+                <AlgorithmCard
+                  key={`a-${f.item.slug}`}
+                  algorithm={f.item as (typeof algorithms)[number]}
+                />
+              ),
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Features */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20">
@@ -164,7 +207,16 @@ export default function Home() {
                   {cat.description}
                 </p>
                 <div className="mt-3 flex items-center gap-1 text-sm font-medium text-violet-600 dark:text-violet-400">
-                  {cat.concepts.length} topics
+                  {
+                    cat.concepts.filter((slug) =>
+                      isPublished(
+                        state,
+                        cat.id === "algorithms" ? "algorithm" : "concept",
+                        slug,
+                      ),
+                    ).length
+                  }{" "}
+                  topics
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                 </div>
               </Link>

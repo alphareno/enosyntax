@@ -16,6 +16,8 @@ import { getAllSlots, saveSlot } from "../../src/lib/ads/repository.ts";
 import { getSettings, saveSettings, DEFAULT_SETTINGS } from "../../src/lib/settings.ts";
 import { listAudit } from "../../src/lib/audit.ts";
 import { adminUsers, adminSessions, auditLogs, loginAttempts, adSlots, siteSettings } from "../../src/lib/db/schema.ts";
+import { FeaturedLimitError, listOverrides, setFeatured, setNote, setPublished } from "../../src/lib/content/repository.ts";
+import { MAX_FEATURED, deriveState } from "../../src/lib/content/state.ts";
 
 const url = process.env.TEST_DATABASE_URL;
 const PASSWORD = "correct horse battery";
@@ -33,7 +35,7 @@ describe.skipIf(!url)("db integration", () => {
   });
   beforeEach(async () => {
     await db.execute(
-      sql`truncate admin_users, admin_sessions, login_attempts, ad_slots, site_settings, audit_logs restart identity cascade`,
+      sql`truncate admin_users, admin_sessions, login_attempts, ad_slots, site_settings, audit_logs, content_overrides restart identity cascade`,
     );
   });
 
@@ -185,5 +187,39 @@ describe.skipIf(!url)("db integration", () => {
     expect(text).not.toContain(PASSWORD);
     expect((await db.select().from(loginAttempts)).length).toBe(0);
     expect((await db.select().from(siteSettings)).length).toBe(1);
+  });
+
+  describe("content overrides", () => {
+    const actor = { id: null, email: "ed@example.com" };
+
+    it("publish dan unpublish mengubah state dan menulis audit", async () => {
+      await setPublished(db, "concept", "loops", false, { actor });
+      expect(deriveState(await listOverrides(db)).hidden).toEqual(["concept:loops"]);
+      await setPublished(db, "concept", "loops", true, { actor });
+      expect(deriveState(await listOverrides(db)).hidden).toEqual([]);
+      const audit = await listAudit(db);
+      expect(audit.map((a) => a.action)).toEqual(["content.publish", "content.unpublish"]);
+      expect(audit[0].target).toBe("concept:loops");
+    });
+
+    it("featured dibatasi MAX_FEATURED, ubah item yang sudah featured tetap boleh", async () => {
+      for (let i = 0; i < MAX_FEATURED; i++) {
+        await setFeatured(db, "concept", `c${i}`, true, i + 1, { actor });
+      }
+      await expect(setFeatured(db, "concept", "extra", true, 9, { actor })).rejects.toBeInstanceOf(FeaturedLimitError);
+      await setFeatured(db, "concept", "c0", true, 99, { actor });
+      await setFeatured(db, "concept", "c1", false, null, { actor });
+      await setFeatured(db, "concept", "extra", true, 1, { actor });
+      expect(deriveState(await listOverrides(db)).featured[0].slug).toBe("extra");
+    });
+
+    it("catatan tersimpan, dan isinya tidak masuk audit", async () => {
+      await setNote(db, "algorithm", "bubble-sort", "cek ulang kompleksitas", { actor });
+      const rows = await listOverrides(db);
+      expect(rows.find((r) => r.slug === "bubble-sort")?.note).toBe("cek ulang kompleksitas");
+      const [a] = await listAudit(db);
+      expect(JSON.stringify(a.meta)).not.toContain("kompleksitas");
+      expect(a.meta).toEqual({ length: 22 });
+    });
   });
 });

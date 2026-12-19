@@ -27,9 +27,10 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
 interface SidebarProps {
   type: "concepts" | "algorithms";
   currentSlug?: string;
+  hiddenSlugs?: string[];
 }
 
-export function Sidebar({ type, currentSlug }: SidebarProps) {
+export function Sidebar({ type, currentSlug, hiddenSlugs = [] }: SidebarProps) {
 
   const relevantCategories =
     type === "algorithms"
@@ -60,7 +61,7 @@ export function Sidebar({ type, currentSlug }: SidebarProps) {
                 </span>
               </div>
               <ul className="mt-1 space-y-0.5">
-                {cat.concepts.map((slug) => {
+                {cat.concepts.filter((slug) => !hiddenSlugs.includes(slug)).map((slug) => {
                   const isActive = currentSlug === slug;
                   const href =
                     type === "algorithms"
