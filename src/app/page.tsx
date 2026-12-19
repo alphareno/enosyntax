@@ -57,7 +57,7 @@ export default function Home() {
                 className="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-6 py-3 text-sm font-semibold text-zinc-700 transition-all hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-500 dark:hover:bg-zinc-800"
               >
                 <Brain className="h-4 w-4" />
-                13 Must-Know Algorithms
+                {algorithms.length} Must-Know Algorithms
               </Link>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function Home() {
           {[
             {
               icon: Globe,
-              title: "15+ Languages",
+              title: `${languages.length} Languages`,
               desc: "JavaScript, Python, Java, Go, Rust, C, C++, C#, Kotlin, Swift, Ruby, PHP, Solidity, Bash, and more.",
             },
             {

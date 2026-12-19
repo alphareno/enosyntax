@@ -2,18 +2,18 @@
 
 # EnoSyntax ⚡
 
-**Compare syntax across 15+ programming languages. Master the fundamentals.**
+**Compare syntax across 15 programming languages. Master the fundamentals.**
 
 An interactive, zero-bloat coding fundamentals reference built for students, junior developers, vibe coders, and working programmers who want to quickly compare syntax or revisit forgotten basics.
 
-[![CI](https://github.com/AlphaIsYour/enosyntax/actions/workflows/ci.yml/badge.svg)](https://github.com/AlphaIsYour/enosyntax/actions)
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-black?logo=next.js)](https://nextjs.org/)
+[![CI](https://github.com/alphareno/enosyntax/actions/workflows/ci.yml/badge.svg)](https://github.com/alphareno/enosyntax/actions/workflows/ci.yml)
+[![Next.js](https://img.shields.io/badge/Next.js-16.5-black?logo=next.js)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-v4-38bdf8?logo=tailwindcss)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-[Live Demo](http://localhost:3000) · [Browse Concepts](#-features) · [Explore Algorithms](#-must-know-algorithms) · [Contribute](CONTRIBUTING.md)
+Live Demo: segera (domain belum terpasang) · [Mirror GitLab](https://gitlab.com/youralphatrial/enosyntax) · [Browse Concepts](#-features) · [Explore Algorithms](#-must-know-algorithms) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -26,7 +26,7 @@ Most tutorials teach you one language from scratch: from how to install it, to h
 **EnoSyntax flips this approach:**
 > *"I already know what a Map/Dictionary or a Binary Search is — I just need to know how to write it in Go, Rust, or Python right now."*
 
-Choose a concept first, and instantly see idiomatic code snippets side-by-side across **15+ languages**, complete with intuitive **mental models** and **common mistakes** to watch out for.
+Choose a concept first, and instantly see idiomatic code snippets side-by-side across **15 languages**, complete with intuitive **mental models** and **common mistakes** to watch out for.
 
 ---
 
@@ -34,7 +34,7 @@ Choose a concept first, and instantly see idiomatic code snippets side-by-side a
 
 - **16 Core Programming Concepts** — Variables, primitive data types, string formatting, arrays/lists, maps/dictionaries, if/else, switch/match, loops, foreach iteration, functions, returns, classes, interfaces, exception handling, file I/O, and collection operations.
 - **13 Must-Know Algorithms** — Linear search, binary search, bubble sort, palindrome check, factorial, fibonacci, max-min scan, duplicate detection, frequency counting, prefix sum, two-sum, reverse string, and matrix traversal.
-- **15+ Languages Covered** — JavaScript, TypeScript, Python, Java, Go, Rust, Ruby, PHP, C, C++, C#, Kotlin, Swift, Solidity, and Bash.
+- **15 Languages Covered** — JavaScript, TypeScript, Python, Java, Go, Rust, Ruby, PHP, C, C++, C#, Kotlin, Swift, Solidity, and Bash.
 - **Instant Language Tabs** — Switch between languages seamlessly with zero page reload.
 - **One-Click Copy** — Grab clean snippets directly to your clipboard.
 - **Mental Models & Gotchas** — Understand the underlying intuition and avoid common traps.
@@ -47,7 +47,8 @@ Choose a concept first, and instantly see idiomatic code snippets side-by-side a
 
 ## 🛠️ Tech Stack
 
-- **Framework**: [Next.js](https://nextjs.org/) 16 (App Router with Turbopack)
+- **Framework**: [Next.js](https://nextjs.org/) 16.5 (App Router with Turbopack)
+- **Runtime**: Node.js 24 (see `.nvmrc`)
 - **Library**: [React](https://react.dev/) 19
 - **Language**: [TypeScript](https://www.typescriptlang.org/) (Strict mode)
 - **Styling**: [Tailwind CSS](https://tailwindcss.com/) 4
@@ -61,7 +62,7 @@ EnoSyntax has **no external database or API key requirements**. You can clone an
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/AlphaIsYour/enosyntax.git
+git clone https://github.com/alphareno/enosyntax.git
 cd enosyntax
 
 # 2. Install dependencies
@@ -73,6 +74,8 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
+Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to your public domain. It feeds canonical URLs, Open Graph, and the sitemap. Without it, links fall back to `http://localhost:3000`. See [`docs/deploy.md`](docs/deploy.md) for deployment.
+
 ---
 
 ## 📜 Available Scripts
@@ -81,6 +84,7 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 | :--- | :--- |
 | `npm run dev` | Start development server with Turbopack on port 3000 |
 | `npm test` | Run automated data integrity tests (slugs, schemas, language IDs) |
+| `npm run test:site` | Run header and CSP tests. Set `SITE_TEST_URL` to also check a running server (sitemap, robots, 404) |
 | `npm run typecheck` | Run TypeScript compiler typechecking (`tsc --noEmit`) |
 | `npm run lint` | Run ESLint across the codebase |
 | `npm run build` | Build static production bundle |
@@ -96,6 +100,7 @@ src/
 │   ├── algorithms/       # Algorithm catalog & [slug] pages
 │   ├── concepts/         # Concept catalog & [slug] pages
 │   ├── search/           # Instant search and filter page
+│   ├── sitemap.ts, robots.ts, opengraph-image.tsx  # SEO
 │   ├── globals.css       # Tailwind 4 CSS setup
 │   └── layout.tsx        # Root layout with Header & Footer
 ├── components/           # Reusable UI components
@@ -104,14 +109,17 @@ src/
 │   ├── Header.tsx        # Top navigation
 │   ├── Footer.tsx        # Site footer
 │   └── ...
+├── lib/                  # csp.ts (security headers), site.ts (site URL)
 └── data/                 # Modular static content layer
     ├── types.ts          # TypeScript interfaces (Concept, Algorithm, Language)
-    ├── languages.ts      # 15+ language definitions and theme colors
+    ├── languages.ts      # 15 language definitions and theme colors
     ├── categories.ts     # Category mappings
     ├── concepts/         # 16 concept data definitions
     └── algorithms/       # 13 algorithm data definitions
 scripts/
 └── validate-data.mjs     # Automated data integrity validator
+tests/                    # Header, CSP, and live-server checks
+docs/                     # Production plan, progress, deploy guide
 ```
 
 ---
@@ -150,9 +158,9 @@ Please also read and follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 Thank you to everyone who has contributed to making EnoSyntax better!
 
 <!-- You can see all contributors on GitHub -->
-[![Contributors](https://img.shields.io/github/contributors/AlphaIsYour/enosyntax)](https://github.com/AlphaIsYour/enosyntax/graphs/contributors)
+[![Contributors](https://img.shields.io/github/contributors/alphareno/enosyntax)](https://github.com/alphareno/enosyntax/graphs/contributors)
 
-*Want to see your name here? Check out our open [`good first issues`](https://github.com/AlphaIsYour/enosyntax/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and submit your first PR!*
+*Want to see your name here? Check out our open [`good first issues`](https://github.com/alphareno/enosyntax/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and submit your first PR!*
 
 ---
 

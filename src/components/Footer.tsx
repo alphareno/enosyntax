@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { Code2, ExternalLink, Heart } from "lucide-react";
+import { languages } from "@/data/languages";
+import { MIRROR_URL, REPO_URL } from "@/lib/site";
 
 export function Footer() {
   return (
@@ -18,7 +20,7 @@ export function Footer() {
             </div>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
               An interactive coding fundamentals reference. Compare syntax across
-              15+ languages, learn core concepts, and master essential
+              {languages.length} languages, learn core concepts, and master essential
               algorithms. Built for students, juniors, and working programmers.
             </p>
           </div>
@@ -61,17 +63,22 @@ export function Footer() {
               Project
             </h3>
             <ul className="mt-3 space-y-2">
-              <li>
-                <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                  GitHub
-                </a>
-              </li>
+              {[
+                { label: "GitHub", href: REPO_URL },
+                { label: "GitLab mirror", href: MIRROR_URL },
+              ].map((link) => (
+                <li key={link.href}>
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-1.5 text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    {link.label}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

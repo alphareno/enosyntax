@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { concepts } from "@/data/concepts";
+import { languages } from "@/data/languages";
 import { categories } from "@/data/categories";
 import { ConceptCard } from "@/components/ConceptCard";
 
 export const metadata: Metadata = {
   title: "Concepts",
-  description: "Browse all programming concepts across 15+ languages.",
+  description: `Browse all programming concepts across ${languages.length} languages.`,
 };
 
 export default function ConceptsPage() {
@@ -19,7 +20,7 @@ export default function ConceptsPage() {
         </h1>
         <p className="mt-2 text-zinc-600 dark:text-zinc-400">
           {concepts.length} programming fundamentals explained with examples in
-          15+ languages.
+          {languages.length} languages.
         </p>
       </div>
 
