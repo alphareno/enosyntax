@@ -14,14 +14,23 @@
     "test": "node scripts/validate-data.mjs",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
-    "test:site": "node --test tests/*.test.mjs"
+    "test:site": "node --test tests/*.test.mjs",
+    "test:admin": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run -c vitest.admin.config.mts",
+    "admin:env": "node scripts/admin/gen-env.mjs",
+    "admin:create": "node --env-file-if-exists=.env.local scripts/admin/create-user.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "node --env-file-if-exists=.env.local scripts/admin/migrate.mjs",
+    "db:up": "docker compose --env-file .env.local up -d --wait"
   },
   "dependencies": {
     "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.17.0",
     "next": "16.5.3",
+    "postgres": "^4.3.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.1",
@@ -33,6 +42,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6.3.1",
+    "drizzle-kit": "^0.31.11",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",

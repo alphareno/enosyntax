@@ -13,10 +13,15 @@ import { categories } from "@/data/categories";
 import { concepts } from "@/data/concepts";
 import { algorithms } from "@/data/algorithms";
 import { languages } from "@/data/languages";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export default function Home() {
   return (
     <div>
+      <div className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 empty:hidden">
+        <AdSlot id="header-banner" />
+      </div>
+
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-zinc-200 bg-gradient-to-b from-violet-50 to-white dark:border-zinc-800 dark:from-violet-950/20 dark:to-zinc-950">
         {/* Background pattern */}
@@ -187,6 +192,9 @@ export default function Home() {
           </Link>
         </div>
       </section>
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 empty:hidden">
+        <AdSlot id="footer" />
+      </div>
     </div>
   );
 }

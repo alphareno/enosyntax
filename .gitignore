@@ -43,6 +43,7 @@ next-env.d.ts
 # Auto-ignored for GitHub migration
 .env.*
 !.env.example
+!.env.admin.example
 node_modules/
 .venv/
 venv/
