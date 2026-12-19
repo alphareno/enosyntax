@@ -16,7 +16,10 @@ const NAV = [
 
 export default async function PanelLayout({ children }: { children: React.ReactNode }) {
   const user = await requireUser();
-  const nav = user.role === "owner" ? [...NAV, { href: "/admin/users", label: "Users" }] : NAV;
+  const nav =
+    user.role === "owner"
+      ? [...NAV, { href: "/admin/users", label: "Users" }]
+      : NAV.filter((n) => n.href !== "/admin/settings");
   return (
     <div className="mx-auto flex min-h-full max-w-6xl flex-col gap-6 px-4 py-6 md:flex-row">
       <aside className="md:w-52 md:shrink-0">
@@ -42,7 +45,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           </form>
         </div>
       </aside>
-      <main className="min-w-0 flex-1">{children}</main>
+      <div className="min-w-0 flex-1">{children}</div>
     </div>
   );
 }

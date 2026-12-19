@@ -1,16 +1,24 @@
 "use client";
 
-import { useActionState } from "react";
+import { startTransition, useActionState } from "react";
 import { saveSettingsAction } from "../../_actions/settings";
 import { Field, Notice, inputCls } from "../../_components/ui";
 import { SubmitButton } from "../../_components/SubmitButton";
 import type { SiteSettings } from "@/lib/settings";
 
 export function SettingsForm({ initial }: { initial: SiteSettings }) {
-  const [state, action] = useActionState(saveSettingsAction, null);
+  const [state, action, pending] = useActionState(saveSettingsAction, null);
   const e = state?.errors ?? {};
   return (
-    <form action={action} className="space-y-4">
+        <form
+      onSubmit={(ev) => {
+        // Submit manual supaya React tidak mereset field setelah action (select dan input tetap).
+        ev.preventDefault();
+        const fd = new FormData(ev.currentTarget);
+        startTransition(() => action(fd));
+      }}
+      className="space-y-4"
+    >
       <Notice state={state} />
       <Field label="Site name" htmlFor="siteName" error={e.siteName}>
         <input id="siteName" name="siteName" defaultValue={initial.siteName} required maxLength={60} className={inputCls} />
@@ -27,7 +35,7 @@ export function SettingsForm({ initial }: { initial: SiteSettings }) {
       <Field label="Sponsor link" htmlFor="sponsorUrl" error={e.sponsorUrl}>
         <input id="sponsorUrl" name="sponsorUrl" defaultValue={initial.sponsorUrl} maxLength={300} className={inputCls} />
       </Field>
-      <SubmitButton>Save settings</SubmitButton>
+      <SubmitButton busy={pending}>Save settings</SubmitButton>
     </form>
   );
 }

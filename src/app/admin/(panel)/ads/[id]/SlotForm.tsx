@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { saveSlotAction } from "../../../_actions/ads";
 import { Field, Notice, inputCls } from "../../../_components/ui";
 import { SubmitButton } from "../../../_components/SubmitButton";
@@ -17,7 +17,7 @@ type Initial = {
 };
 
 export function SlotForm({ initial, allowedHosts }: { initial: Initial; allowedHosts: string[] }) {
-  const [state, action] = useActionState(saveSlotAction, null);
+  const [state, action, pending] = useActionState(saveSlotAction, null);
   const [provider, setProvider] = useState<string>(initial.config.provider);
   const c = initial.config;
   const e = state?.errors ?? {};
@@ -26,7 +26,15 @@ export function SlotForm({ initial, allowedHosts }: { initial: Initial; allowedH
   const script = c.provider === "script" ? c : null;
 
   return (
-    <form action={action} className="space-y-4">
+        <form
+      onSubmit={(ev) => {
+        // Submit manual supaya React tidak mereset field setelah action (select dan input tetap).
+        ev.preventDefault();
+        const fd = new FormData(ev.currentTarget);
+        startTransition(() => action(fd));
+      }}
+      className="space-y-4"
+    >
       <input type="hidden" name="id" value={initial.id} />
       <Notice state={state} />
       {Object.keys(e).length > 0 && (
@@ -115,7 +123,7 @@ export function SlotForm({ initial, allowedHosts }: { initial: Initial; allowedH
         </Field>
       </div>
 
-      <SubmitButton>Save slot</SubmitButton>
+      <SubmitButton busy={pending}>Save slot</SubmitButton>
     </form>
   );
 }
