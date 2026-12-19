@@ -38,28 +38,28 @@ Stream A (2.1-2.3), B (3.1-3.6), C (4.3, 4.4, 4.6, 4.7), D (admin dan iklan) jal
 
 ## Fase 2: Konten
 
-- [ ] 2.1 Validator meng-import data asli (todo, butuh 1.3)
-- [ ] 2.2 Script syntax check snippet per bahasa via Docker (todo, butuh 2.1)
-- [ ] 2.3 Perbaiki snippet yang gagal, review manual sisanya (todo, butuh 2.2)
+- [x] 2.1 Validator meng-import data asli (done)
+- [x] 2.2 Script syntax check snippet per bahasa via Docker (done)
+- [x] 2.3 Perbaiki snippet yang gagal, review manual sisanya (done)
 
 ## Fase 3: Fitur inti
 
-- [ ] 3.1 Setup test unit + e2e Playwright (todo, butuh 1.3)
-- [ ] 3.2 Fix empty state search (todo)
-- [ ] 3.3 Search bahasa, filter bahasa jadi preferensi (todo)
-- [ ] 3.4 Ingat bahasa (`localStorage`) dan `?lang=` (todo)
-- [ ] 3.5 Shortcut `/` (todo)
-- [ ] 3.6 Tangani gagal copy (todo)
+- [x] 3.1 Setup test unit + e2e Playwright (done)
+- [x] 3.2 Fix empty state search (done)
+- [x] 3.3 Search bahasa, filter bahasa jadi preferensi (done)
+- [x] 3.4 Ingat bahasa (`localStorage`) dan `?lang=` (done)
+- [x] 3.5 Shortcut `/` (done)
+- [x] 3.6 Tangani gagal copy (done)
 
 ## Fase 4: Hardening
 
-- [ ] 4.1 Label, `aria-selected`, kontras (todo)
-- [ ] 4.2 Cek responsif (todo)
-- [ ] 4.3 `not-found.tsx`, `error.tsx` (todo)
-- [ ] 4.4 Security headers (todo)
-- [ ] 4.5 Ukur bundle, optimasi search (todo)
-- [ ] 4.6 Sitemap, robots, `metadataBase`, OG image, favicon (blocked: Q-domain)
-- [ ] 4.7 Rapikan docs dan teks (blocked: Q-repo, Q-domain)
+- [x] 4.1 Label, `aria-selected`, kontras (done)
+- [x] 4.2 Cek responsif (done)
+- [x] 4.3 `not-found.tsx`, `error.tsx` (done)
+- [x] 4.4 Security headers (done)
+- [~] 4.5 Ukur bundle, optimasi search (todo) (sebagian: /search Lighthouse performance median 81-88 di mesin sibuk, perlu ukur ulang di mesin tenang)
+- [x] 4.6 Sitemap, robots, `metadataBase`, OG image, favicon (done)
+- [x] 4.7 Rapikan docs dan teks (done)
 - [ ] Review keamanan menyeluruh: OWASP Top 10, audit dependency, konfigurasi deployment (todo, akhir fase 4)
 
 ## Fase 5: Deploy
@@ -72,3 +72,9 @@ Stream A (2.1-2.3), B (3.1-3.6), C (4.3, 4.4, 4.6, 4.7), D (admin dan iklan) jal
 ## Catatan
 
 - Rencana menyarankan 5.1 dikerjakan awal, setelah fase 1. Itu mengubah urutan fase, jadi kutanyakan saat fase 1 selesai.
+
+## Status akhir swarm (2026-12-19)
+
+- Master `abaa03d` dan setelahnya: test 15/15, unit 33/33, e2e publik 54/54, typecheck, lint, build bersih, `npm audit --omit=dev` 0.
+- Tambahan di luar rencana awal: slot iklan, admin (auth, iklan, settings, content, audit), e2e admin, route group (site).
+- Sisa: review OWASP penuh, `npm run db:migrate` untuk `content_overrides`, ukur ulang /search, rename repo GitHub dan GitLab, domain, deploy (5.1 sampai 5.4).
