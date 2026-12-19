@@ -157,9 +157,10 @@ if (Files.exists(Path.of("data.txt"))) {
     {
       language: "go",
       code: `import (
-    "os"
-    "fmt"
     "bufio"
+    "fmt"
+    "log"
+    "os"
 )
 
 // Read entire file
@@ -170,7 +171,7 @@ if err != nil {
 fmt.Println(string(data))
 
 // Write file
-err := os.WriteFile("output.txt", []byte("Hello!"), 0644)
+err = os.WriteFile("output.txt", []byte("Hello!"), 0644)
 
 // Read line by line (efficient for large files)
 file, err := os.Open("data.txt")
@@ -399,7 +400,9 @@ File.WriteAllText("output.json", JsonSerializer.Serialize(data, new JsonSerializ
     },
     {
       language: "kotlin",
-      code: `// Read entire file
+      code: `import java.io.File
+
+// Read entire file
 val content = File("data.txt").readText()
 
 // Read lines
@@ -432,7 +435,6 @@ File("output.json").writeText(Gson().toJson(data))`,
 let content = try String(contentsOfFile: "data.txt")
 
 // Read lines
-let content = try String(contentsOfFile: "data.txt")
 let lines = content.components(separatedBy: .newlines)
 
 // Write

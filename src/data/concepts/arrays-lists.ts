@@ -114,8 +114,8 @@ int[] numbers = {1, 2, 3, 4, 5};
 String[] names = {"Alice", "Bob", "Cherry"};
 
 // Access (0-based)
-numbers[0];     // 1
-numbers.length; // 5
+int first = numbers[0];     // 1
+int length = numbers.length; // 5
 
 // Modify
 numbers[2] = 30;
@@ -166,6 +166,7 @@ for i, f := range fruits {
 
 // Sort
 sort.Strings(fruits)
+numbers := []int{3, 1, 2}
 sort.Ints(numbers)`,
       notes: "Go slices are references to underlying arrays. append() may allocate a new array.",
     },
@@ -335,15 +336,15 @@ int[] numbers = {1, 2, 3, 4, 5};
 string[] fruits = {"apple", "banana", "cherry"};
 
 // Access
-numbers[0];       // 1
-numbers.Length;    // 5
+int first = numbers[0];  // 1
+int count = numbers.Length;    // 5
 
 // Lists (dynamic, preferred)
 List<string> list = new List<string>();
 list.Add("apple");
 list.Add("banana");
-list[0];           // "apple"
-list.Count;        // 2
+string firstItem = list[0];   // "apple"
+int total = list.Count;        // 2
 list.Remove("apple");
 list.RemoveAt(0);
 list.Contains("apple"); // bool

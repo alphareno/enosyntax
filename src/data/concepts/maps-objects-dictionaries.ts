@@ -206,7 +206,7 @@ person.insert("email".into(), "alice@example.com".into());
 
 // Access
 let name = person.get("name"); // Option<&String>
-person["name"]; // panics if missing!
+let first = &person["name"]; // panics if missing!
 
 // Safe access with get
 if let Some(val) = person.get("name") {
@@ -376,7 +376,7 @@ var person = new Dictionary<string, object>
 };
 
 // Access
-person["name"];                      // "Alice"
+var aliceName = person["name"];          // "Alice"
 person.GetValueOrDefault("email");   // null
 person.ContainsKey("name");          // true
 

@@ -269,7 +269,7 @@ function add(int $a, int $b): int {
 }
 
 // No return (returns null)
-function log(string $message): void {
+function logMessage(string $message): void {
     echo $message;
 }
 

@@ -218,7 +218,7 @@ fn first<T>(items: &[T]) -> Option<&T> {
 
 // Closures (Rust's lambdas)
 let double = |x: i32| x * 2;
-let add = |a, b| a + b;
+let add = |a: i32, b: i32| a + b;
 
 // Higher-order functions
 fn apply<F>(f: F, x: i32) -> i32

@@ -1,0 +1,127 @@
+{
+  "exceptions-error-handling/typescript": {
+    "decl": "declare const input: string;"
+  },
+  "return-values/typescript": {
+    "decl": "interface User { id: number; name: string }"
+  },
+  "exceptions-error-handling/go": {
+    "decl": "func doSomething() (string, error) { return \"\", nil }"
+  },
+  "if-else/go": {
+    "decl": "var active bool\nvar count int\nvar name string\nfunc getScore() int { return 0 }"
+  },
+  "loops/go": {
+    "decl": "var done bool\nvar myMap map[string]int"
+  },
+  "foreach-iteration/go": {
+    "decl": "var ch chan string"
+  },
+  "exceptions-error-handling/java": {
+    "decl": "static Path path = Path.of(\"data.txt\");\nstatic void process(String s) {}\nstatic void cleanup() {}"
+  },
+  "functions/java": {
+    "decl": "record User(String name, String role) {}",
+    "stmt": "List<Integer> list = List.of(1, 2);"
+  },
+  "return-values/java": {
+    "decl": "record User(String name, String role) {}"
+  },
+  "if-else/java": {
+    "decl": "static String getName() { return \"\"; }"
+  },
+  "switch-match/java": {
+    "stmt": "Object obj = 42;"
+  },
+  "exceptions-error-handling/c": {
+    "decl": "int do_something(void);\nvoid risky_operation(void);"
+  },
+  "exceptions-error-handling/cpp": {
+    "decl": "struct Data {};\nData parse(const std::string&);\nvoid process(const Data&);\nstd::string input;"
+  },
+  "if-else/cpp": {
+    "decl": "int getScore();"
+  },
+  "loops/cpp": {
+    "decl": "std::vector<std::string> strings;"
+  },
+  "return-values/cpp": {
+    "decl": "struct Widget {};"
+  },
+  "switch-match/cpp": {
+    "decl": "int getValue();\nvoid handleOne();\nvoid handleTwo();\nvoid handleOther(int);"
+  },
+  "loops/rust": {
+    "stmt": "let done = true;"
+  },
+  "switch-match/rust": {
+    "stmt": "let shape = Shape::Circle(1.0);\nlet optional: Option<i32> = Some(1);"
+  },
+  "functions/cpp": {
+    "stmt": "int x = 10;"
+  },
+  "exceptions-error-handling/solidity": {
+    "decl": "mapping(address => uint) public balances;\nuint public minDeposit;\ninterface IExternal { function doSomething() external; }"
+  },
+  "functions/solidity": {
+    "decl": "address public owner;\nfunction _createUserWithName(string memory n, string memory r) internal returns (address) { return address(0); }"
+  },
+  "if-else/solidity": {
+    "decl": "mapping(address => uint) public balances;\nuint public minDeposit;",
+    "stmt": "uint age = 20;"
+  },
+  "return-values/solidity": {
+    "decl": "event SomethingHappened(address who);"
+  },
+  "string-formatting/solidity": {
+    "stmt": "string memory name = \"Alice\";"
+  },
+  "exceptions-error-handling/csharp": {
+    "decl": "record Input(string Text);\nstatic void Process(Input? d) {}\nstatic void Cleanup() {}",
+    "stmt": "string input = \"{}\";"
+  },
+  "file-io-basics/csharp": {
+    "decl": "record MyType(int Id);"
+  },
+  "if-else/csharp": {
+    "decl": "class User { public string Name = \"\"; }",
+    "stmt": "int score = 85;\nUser? user = null;"
+  },
+  "return-values/csharp": {
+    "decl": "record User(string Name);",
+    "stmt": "var _client = new HttpClient();"
+  },
+  "exceptions-error-handling/swift": {
+    "decl": "struct Input: Decodable {}\nlet input = Data()\nfunc process(_ d: Input) {}\nfunc riskyOperation() throws -> Int { 1 }\nfunc mustWork() throws -> Int { 1 }"
+  },
+  "if-else/swift": {
+    "decl": "func getName() -> String? { nil }"
+  },
+  "return-values/swift": {
+    "decl": "enum ValidationError: Error { case empty }"
+  },
+  "exceptions-error-handling/kotlin": {
+    "decl": "val input: String = \"1\""
+  },
+  "functions/kotlin": {
+    "decl": "fun printUser(name: String, age: Int) {}"
+  },
+  "if-else/kotlin": {
+    "decl": "data class U(val name: String)\nval user: U? = null"
+  },
+  "loops/kotlin": {
+    "decl": "val fruits = listOf(\"apple\", \"banana\")"
+  },
+  "string-formatting/kotlin": {
+    "decl": "val price = 9.99"
+  },
+  "switch-match/kotlin": {
+    "decl": "val age = 20\nval value: Any = 1"
+  },
+  "variables/kotlin": {
+    "decl": "fun generateId() = 1"
+  },
+  "file-io-basics/kotlin": {
+    "decl": "class MyType\nclass Gson {\n    fun <T> fromJson(json: String, c: Class<T>): T = c.getDeclaredConstructor().newInstance()\n    fun toJson(o: Any?): String = \"\"\n}"
+  }
+}

@@ -20,7 +20,9 @@
     "admin:create": "node --env-file-if-exists=.env.local scripts/admin/create-user.mjs",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/admin/migrate.mjs",
-    "db:up": "docker compose --env-file .env.local up -d --wait"
+    "db:up": "docker compose --env-file .env.local up -d --wait",
+    "verify:snippets": "node scripts/verify-snippets.mjs",
+    "test": "node scripts/validate-data.mjs && node --test \"scripts/__tests__/*.test.mjs\""
   },
   "dependencies": {
     "clsx": "^2.1.1",

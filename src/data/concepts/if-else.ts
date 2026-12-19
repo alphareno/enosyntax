@@ -243,11 +243,11 @@ end
 status = age >= 18 ? "adult" : "minor"
 
 # Truthy/Falsy: only nil and false are falsy
-if "hello"   # truthy
-if 0         # truthy! (unlike most languages)
-if []        # truthy!
-if nil       # falsy
-if false     # falsy`,
+puts "truthy" if "hello"
+puts "truthy! (unlike most languages)" if 0
+puts "truthy!" if []
+puts "never printed (falsy)" if nil
+puts "never printed (falsy)" if false`,
       notes: "Ruby has postfix if/unless. Only nil and false are falsy — 0 and '' are truthy!",
     },
     {

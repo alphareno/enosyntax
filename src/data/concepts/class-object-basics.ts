@@ -179,6 +179,10 @@ public record Point(int x, int y) {}
 // Inheritance
 public class Admin extends User {
     private String role = "admin";
+
+    public Admin(String name, int age) {
+        super(name, age);
+    }
 }`,
       notes: "Java requires explicit getters/setters. Records (Java 16+) are concise immutable classes.",
     },
@@ -478,9 +482,9 @@ interface Greeter {
 }
 
 // Companion object (like static)
-class User {
+class Session(val user: String) {
     companion object {
-        fun create(name: String) = User(name, 0)
+        fun create(user: String) = Session(user)
     }
 }`,
       notes: "Kotlin data classes auto-generate equals, hashCode, toString, and copy. No 'new' keyword.",
