@@ -2,8 +2,18 @@ import Link from "next/link";
 import { ArrowRight, Brain, Clock, HardDrive } from "lucide-react";
 import type { Algorithm } from "@/data/types";
 
+type AlgorithmCardData = Pick<
+  Algorithm,
+  | "slug"
+  | "title"
+  | "description"
+  | "difficulty"
+  | "timeComplexity"
+  | "spaceComplexity"
+>;
+
 interface AlgorithmCardProps {
-  algorithm: Algorithm;
+  algorithm: AlgorithmCardData;
 }
 
 export function AlgorithmCard({ algorithm }: AlgorithmCardProps) {
