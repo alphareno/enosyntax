@@ -142,9 +142,9 @@ export default async function Home() {
               className="rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-700 dark:bg-zinc-900"
             >
               <f.icon className="h-5 w-5 text-violet-600 dark:text-violet-400" />
-              <h3 className="mt-3 text-sm font-semibold text-zinc-900 dark:text-white">
+              <h2 className="mt-3 text-sm font-semibold text-zinc-900 dark:text-white">
                 {f.title}
-              </h3>
+              </h2>
               <p className="mt-1.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
                 {f.desc}
               </p>
@@ -172,7 +172,7 @@ export default async function Home() {
                 <span className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
                   {lang.name}
                 </span>
-                <span className="text-xs text-zinc-400">{lang.year}</span>
+                <span className="text-xs text-zinc-600 dark:text-zinc-400">{lang.year}</span>
               </div>
             ))}
           </div>

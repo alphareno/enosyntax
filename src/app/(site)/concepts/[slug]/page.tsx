@@ -53,7 +53,7 @@ export default async function ConceptPage({
 
         <article className="min-w-0 flex-1">
           {/* Breadcrumb */}
-          <nav className="mb-6 flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
             <NextLink
               href="/concepts"
               className="hover:text-violet-600 dark:hover:text-violet-400"

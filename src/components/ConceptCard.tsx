@@ -21,7 +21,7 @@ export function ConceptCard({ concept }: ConceptCardProps) {
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-100 text-violet-600 dark:bg-violet-950/50 dark:text-violet-400">
           <BookOpen className="h-5 w-5" />
         </div>
-        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
           {concept.difficulty}
         </span>
       </div>
@@ -44,13 +44,13 @@ export function ConceptCard({ concept }: ConceptCardProps) {
         {concept.examples.slice(0, 6).map((ex) => (
           <span
             key={ex.language}
-            className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+            className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400"
           >
             {ex.language}
           </span>
         ))}
         {concept.examples.length > 6 && (
-          <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+          <span className="rounded-md bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
             +{concept.examples.length - 6}
           </span>
         )}

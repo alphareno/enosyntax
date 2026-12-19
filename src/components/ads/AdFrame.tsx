@@ -18,7 +18,7 @@ export function AdFrame({
       className={`mx-auto w-full overflow-hidden ${className}`}
       style={{ maxWidth: slot.width, minHeight: slot.height }}
     >
-      <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+      <p className="mb-1 text-[10px] font-medium uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
         Ad
       </p>
       {children}

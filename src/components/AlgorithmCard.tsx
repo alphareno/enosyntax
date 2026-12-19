@@ -26,14 +26,14 @@ export function AlgorithmCard({ algorithm }: AlgorithmCardProps) {
         <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600 dark:bg-indigo-950/50 dark:text-indigo-400">
           <Brain className="h-5 w-5" />
         </div>
-        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+        <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400">
           {algorithm.difficulty}
         </span>
       </div>
 
-      <h3 className="mt-3 text-base font-semibold text-zinc-900 dark:text-white">
+      <h2 className="mt-3 text-base font-semibold text-zinc-900 dark:text-white">
         {algorithm.title}
-      </h3>
+      </h2>
 
       <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
         {algorithm.description}

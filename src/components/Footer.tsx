@@ -83,7 +83,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-1 text-xs text-zinc-500 dark:text-zinc-500">
+        <div className="mt-10 flex items-center justify-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
           Built with <Heart className="h-3 w-3 fill-red-400 text-red-400" /> for
           developers everywhere
         </div>
