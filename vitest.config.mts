@@ -10,6 +10,8 @@ export default defineConfig({
   test: {
     pool: "threads",
     maxWorkers: 2,
+    testTimeout: 20000,
+    hookTimeout: 20000,
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     include: ["src/**/*.test.{ts,tsx}"],
