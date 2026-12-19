@@ -32,6 +32,10 @@ Sumber: `docs/production-plan.md`. Status: todo / doing / done / blocked. Perbar
 - [x] 1.2 Kunci Node 24 (`engines`, `.nvmrc`), betulkan CONTRIBUTING (done)
 - [x] 1.3 Pasang lagi CI (done, belum teruji di runner GitHub karena belum push)
 
+## Swarm (mulai 2026-12-19)
+
+Stream A (2.1-2.3), B (3.1-3.6), C (4.3, 4.4, 4.6, 4.7), D (admin dan iklan) jalan di worktree terpisah. Gelombang 2 setelah merge: 4.1, 4.2, 4.5, review OWASP, integrasi CSP dengan iklan.
+
 ## Fase 2: Konten
 
 - [ ] 2.1 Validator meng-import data asli (todo, butuh 1.3)
