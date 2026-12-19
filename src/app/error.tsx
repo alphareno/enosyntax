@@ -23,7 +23,7 @@ export default function Error({
         An unexpected error happened. You can try again or go back home.
       </p>
       {error.digest && (
-        <p className="mt-2 font-mono text-xs text-zinc-500">
+        <p className="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
           Ref: {error.digest}
         </p>
       )}

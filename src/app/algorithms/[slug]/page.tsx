@@ -49,7 +49,7 @@ export default async function AlgorithmPage({
 
         <article className="min-w-0 flex-1">
           {/* Breadcrumb */}
-          <nav className="mb-6 flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
+          <nav aria-label="Breadcrumb" className="mb-6 flex items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
             <Link
               href="/algorithms"
               className="hover:text-indigo-600 dark:hover:text-indigo-400"

@@ -139,7 +139,7 @@ export function SearchClient({ items }: { items: SearchItem[] }) {
               ? `No results found for \u201c${query.trim()}\u201d`
               : "No results found"}
           </p>
-          <p className="mt-2 text-sm text-zinc-400 dark:text-zinc-500">
+          <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
             Try a different search term or switch the type filter.
           </p>
         </div>

@@ -47,7 +47,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive =
@@ -102,7 +102,7 @@ export function Header() {
       {/* Mobile Nav */}
       {mobileOpen && (
         <div className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 md:hidden">
-          <nav className="flex flex-col gap-1">
+          <nav aria-label="Mobile" className="flex flex-col gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const isActive =

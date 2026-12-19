@@ -52,13 +52,14 @@ export function CodeBlock({ code, language, color }: CodeBlockProps) {
     <div className="group relative overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
       {/* Header bar */}
       <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-100/80 px-4 py-2 dark:border-zinc-700 dark:bg-zinc-800/80">
-        <span
-          className="rounded-md px-2 py-0.5 text-xs font-medium"
-          style={{
-            backgroundColor: color ? `${color}15` : undefined,
-            color: color || undefined,
-          }}
-        >
+        <span className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-200">
+          {color && (
+            <span
+              aria-hidden="true"
+              className="h-2 w-2 rounded-full"
+              style={{ backgroundColor: color }}
+            />
+          )}
           {language}
         </span>
         {failed && (
@@ -75,7 +76,7 @@ export function CodeBlock({ code, language, color }: CodeBlockProps) {
             "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all",
             copied
               ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-              : "text-zinc-500 hover:bg-zinc-200 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-300"
+              : "text-zinc-600 hover:bg-zinc-200 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-300"
           )}
         >
           {copied ? (
