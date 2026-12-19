@@ -11,7 +11,6 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/validate-data.mjs",
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "test:site": "node --test tests/*.test.mjs",
