@@ -4,6 +4,7 @@ import {
   integer,
   jsonb,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
@@ -81,4 +82,20 @@ export const auditLogs = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index("audit_logs_created_idx").on(t.createdAt)],
+);
+
+/** Override di atas konten git. Tanpa baris = terbit, tidak featured, tanpa catatan. */
+export const contentOverrides = pgTable(
+  "content_overrides",
+  {
+    type: text("type").notNull(), // concept | algorithm
+    slug: text("slug").notNull(),
+    published: boolean("published").notNull().default(true),
+    featured: boolean("featured").notNull().default(false),
+    featuredOrder: integer("featured_order"),
+    note: text("note").notNull().default(""),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedBy: uuid("updated_by"),
+  },
+  (t) => [primaryKey({ columns: [t.type, t.slug] })],
 );

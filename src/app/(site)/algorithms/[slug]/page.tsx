@@ -7,6 +7,8 @@ import { InfoBox } from "@/components/InfoBox";
 import { Clock, HardDrive } from "lucide-react";
 import Link from "next/link";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { getContentState } from "@/lib/content/config";
+import { hiddenSlugs, isPublished } from "@/lib/content/state";
 
 export function generateStaticParams() {
   return algorithms.map((a) => ({ slug: a.slug }));
@@ -19,7 +21,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const algo = getAlgorithmBySlug(slug);
-  if (!algo) return {};
+  if (!algo || !isPublished(await getContentState(), "algorithm", slug)) return {};
   return {
     title: algo.title,
     description: algo.description,
@@ -32,18 +34,19 @@ export default async function AlgorithmPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
+  const state = await getContentState();
   const algo = getAlgorithmBySlug(slug);
-  if (!algo) notFound();
+  if (!algo || !isPublished(state, "algorithm", slug)) notFound();
 
   const related = (algo.relatedAlgorithms || [])
     .map((s) => algorithms.find((a) => a.slug === s))
-    .filter(Boolean);
+    .filter((a) => a && isPublished(state, "algorithm", a.slug));
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex gap-8">
         <div className="hidden w-64 shrink-0 lg:block">
-          <Sidebar type="algorithms" currentSlug={slug} />
+          <Sidebar type="algorithms" currentSlug={slug} hiddenSlugs={hiddenSlugs(state, "algorithm")} />
           <AdSlot id="sidebar" className="mt-6" />
         </div>
 

@@ -53,3 +53,36 @@ export async function readVerificationReport(): Promise<VerificationSummary> {
     return { available: false, failures: [] };
   }
 }
+
+export type SnippetStatus = "pass" | "fail" | "skip";
+/** Kunci "type:slug" lalu bahasa. */
+export type SnippetStatuses = Record<string, Record<string, SnippetStatus>>;
+
+/** Status per item dan bahasa dari laporan (format toleran). Kegagalan menang atas lulus. */
+export function snippetStatuses(raw: unknown): SnippetStatuses {
+  const out: SnippetStatuses = {};
+  if (!raw || typeof raw !== "object") return out;
+  const r = raw as Loose;
+  const list = [r.snippets, r.results, r.items, r.checks].find(Array.isArray) as Loose[] | undefined;
+  for (const x of list ?? []) {
+    if (!x || typeof x !== "object") continue;
+    const slug = s(x.slug, 120);
+    const type = s(x.kind ?? x.type, 20);
+    const lang = s(x.language ?? x.lang, 40);
+    if (!slug || !lang || (type !== "concept" && type !== "algorithm")) continue;
+    const st = s(x.status ?? x.result ?? (x.ok === false ? "fail" : x.ok === true ? "pass" : ""), 20).toLowerCase();
+    const next: SnippetStatus = /fail|error/.test(st) ? "fail" : /skip|exclu/.test(st) ? "skip" : "pass";
+    const bucket = (out[`${type}:${slug}`] ??= {});
+    if (bucket[lang] !== "fail") bucket[lang] = next;
+  }
+  return out;
+}
+
+export async function readSnippetStatuses(): Promise<SnippetStatuses> {
+  try {
+    const file = path.join(process.cwd(), "scripts", "verification-report.json");
+    return snippetStatuses(JSON.parse(await readFile(file, "utf8")));
+  } catch {
+    return {};
+  }
+}

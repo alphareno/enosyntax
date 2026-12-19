@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 3100;
+const PORT = Number(process.env.E2E_PORT ?? 3100);
 
 export default defineConfig({
   testDir: "./e2e",
@@ -14,10 +14,26 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "on-first-retry",
   },
-  projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  projects: [
+    {
+      name: "chromium",
+      testIgnore: "admin/**",
+      use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // Mengubah state bersama di DB, jadi jalan setelah spec publik dan tanpa paralel.
+      name: "admin",
+      testMatch: "admin/**/*.spec.ts",
+      dependencies: ["chromium"],
+      fullyParallel: false,
+      use: { ...devices["Desktop Chrome"] },
+    },
+  ],
   webServer: {
     command: `npm run build && npm run start -- -p ${PORT}`,
     url: `http://localhost:${PORT}`,
+    // Server memakai DB uji bila ada, supaya spec admin tidak menyentuh data dev.
+    env: process.env.TEST_DATABASE_URL ? { DATABASE_URL: process.env.TEST_DATABASE_URL } : {},
     reuseExistingServer: !process.env.CI,
     timeout: 300_000,
   },

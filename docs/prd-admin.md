@@ -9,14 +9,14 @@ Pemilik ingin situs referensi syntax ini bisa menghasilkan uang (iklan, house ad
 - Halaman publik tidak boleh bergantung pada database saat request.
 - Tidak ada HTML mentah dari admin. Embed pihak ketiga lewat konfigurasi terstruktur.
 - Tidak ada library auth pihak ketiga.
-- Manajemen konten (publish/unpublish, featured) ditunda ke fase 2. Alasannya: itu mengubah halaman publik yang dimiliki stream lain dan butuh pembacaan DB di jalur render konten. Lihat bagian "Keputusan".
+- Manajemen konten ditunda ke fase 2 dan sekarang sudah ada. Lihat bagian "Fase 2: manajemen konten".
 
 ## Pengguna dan peran
 
 | Peran | Hak |
 |-------|-----|
 | owner | Semua: slot iklan, pengaturan situs, audit log, kelola user |
-| editor | Slot iklan, lihat verifikasi dan audit log, ganti password sendiri |
+| editor | Slot iklan, publish/unpublish dan catatan konten, lihat verifikasi dan audit log, ganti password sendiri |
 
 Akun pertama dibuat lewat CLI (`npm run admin:create`). Owner bisa menambah dan menonaktifkan user dari dashboard.
 
@@ -55,7 +55,7 @@ Aturan:
 - **Hash password** scrypt (`node:crypto`), N=2^15, r=8, p=1, salt 16 byte, perbandingan `timingSafeEqual`.
 - **CSRF**: server action Next sudah mencocokkan Origin dengan Host. Ditambah cek Origin eksplisit di tiap mutation dan `sameSite=strict`.
 - **Role DB**: migrasi dijalankan dengan role owner, runtime dengan role `enosyntax_app` (DML saja, `audit_logs` tanpa UPDATE/DELETE).
-- **Fase 2 (manajemen konten) tidak dikerjakan** di stream ini. Ide desain: tabel `content_overrides(type, slug, published, featured, note)` dibaca lewat cache bertag yang sama.
+- **Fase 2 (manajemen konten)** dikerjakan setelahnya, lihat bagian di bawah.
 
 ## Arsitektur
 
@@ -112,3 +112,55 @@ Index: `admin_sessions(token_hash)`, `login_attempts(kind, key_hash, created_at)
 - Build berhasil tanpa DB.
 - Alur nyata di lokal: login, rate limit, logout, ubah slot, perubahan tampil di publik.
 - `npm audit --omit=dev` dicatat.
+
+## Fase 2: manajemen konten
+
+Override di DB di atas konten git (`src/data` tetap sumber kebenaran). Tanpa baris override, item terbit, tidak featured, tanpa catatan.
+
+### Fitur
+
+1. Publish/unpublish concept dan algorithm. Item tak terbit hilang dari daftar, pencarian, sitemap, sidebar, link terkait, beranda, dan halamannya 404.
+2. Featured di beranda: urutan (angka kecil dulu) dan batas `MAX_FEATURED` = 6. Item tak terbit tidak tampil walau featured.
+3. Catatan editorial internal. Hanya terlihat di admin, tidak ikut cache publik, dan isinya tidak masuk audit log (hanya panjangnya).
+4. Halaman `/admin/content`: semua item (concept + algorithm), filter teks, tipe, status, featured. Status verifikasi snippet per bahasa dibaca dari `scripts/verification-report.json` (toleran terhadap bentuk, kosong rapi bila tidak ada).
+5. Dashboard overview: jumlah item tak terbit, snippet gagal verifikasi, 10 audit terakhir.
+
+### Keputusan
+
+- **Role**: editor dan owner boleh publish/unpublish dan catatan. Hanya owner boleh mengubah featured. Alasannya: publish/unpublish adalah koreksi konten yang bisa dibalik dan tercatat, sedangkan featured menentukan isi beranda (etalase dan trafik iklan), jadi itu keputusan bisnis.
+- **Statis tetap statis**: state dibaca lewat `unstable_cache` dengan tag `content` (revalidate 300 detik), hanya berisi daftar tersembunyi dan featured. Simpan di admin memanggil `updateTag("content")`. Tanpa DB atau saat DB error, hasilnya `EMPTY_STATE` (semua terbit), jadi build tanpa DB tetap lengkap.
+- **Batas featured** dijaga di repository dalam transaksi dengan `pg_advisory_xact_lock`, bukan hanya di UI.
+- **Validasi item**: action menerima `type` dan `slug` hanya bila ada di data git.
+- **Audit**: `content.publish`, `content.unpublish`, `content.feature`, `content.unfeature`, `content.note`.
+
+### Skema tambahan
+
+| Tabel | Kolom utama |
+|-------|-------------|
+| `content_overrides` | PK (type, slug), published (default true), featured, featured_order, note, updated_at, updated_by |
+
+Migrasi `drizzle/0001_*.sql`, additive.
+
+### Threat check (STRIDE) fase 2
+
+| Fitur | Ancaman | Mitigasi |
+|-------|---------|----------|
+| Publish/unpublish | Elevation: pengguna tanpa sesi mengubah konten | `requireUser()` di setiap action, bukan hanya UI. Proxy hanya cek optimistis |
+| Publish/unpublish | Tampering lewat CSRF | `assertSameOrigin()` di awal action, `sameSite=strict`, cek Origin bawaan Next |
+| Publish/unpublish | Tampering: item palsu atau slug liar masuk DB | `type` dan `slug` divalidasi terhadap data git, nilai lain ditolak |
+| Publish/unpublish | Denial: item penting disembunyikan | Bisa dibalik satu klik, tercatat di audit (siapa, kapan), efeknya hanya setelah revalidasi cache |
+| Featured | Elevation: editor mengatur beranda | `requireUser("owner")` di action, kontrol disembunyikan untuk editor |
+| Featured | Denial: beranda dibanjiri | Batas 6 di repository, diserialkan dengan advisory lock |
+| Catatan | Information disclosure: catatan internal bocor ke publik | Catatan tidak masuk state cache publik, tidak dirender di halaman publik, tidak masuk audit meta |
+| Catatan | Injection: XSS lewat catatan | Dirender sebagai teks oleh React, tanpa `dangerouslySetInnerHTML`, maksimal 2000 karakter |
+| Audit | Repudiation | Setiap perubahan menulis `audit_logs` dalam transaksi yang sama dengan perubahan data |
+| Halaman publik | Denial saat DB mati | `getContentState()` menangkap error dan memakai `EMPTY_STATE` |
+| Laporan verifikasi | Tampering: file laporan rusak atau berukuran besar | Dibaca dengan try/catch, bentuk tak dikenal diabaikan, string dipotong |
+
+## Layout (route group)
+
+Root layout (`src/app/layout.tsx`) hanya memegang `<html>`, font, dan metadata global. Header, Footer, dan `<main>` ada di `src/app/(site)/layout.tsx`. Admin memakai `src/app/admin/layout.tsx` tanpa Header/Footer publik. URL tidak berubah. `not-found.tsx` di root memasang Header/Footer sendiri karena boundary-nya berada di atas layout `(site)`. `error.tsx` publik ada di `(site)`, `src/app/error.tsx` meneruskannya untuk admin.
+
+## E2E admin
+
+`e2e/admin/admin.spec.ts` (project Playwright `admin`) menjalankan alur nyata di browser: login salah dan rate limit, login benar dan logout, slot iklan tampil di publik, publish/unpublish, featured, dan pembatasan editor. Butuh Postgres lewat `TEST_DATABASE_URL`; tanpa itu spec dilewati. Di CI job `e2e` punya service Postgres. Lokal: `npm run test:e2e:admin` (membaca `.env.local`). Server uji memakai DB uji, bukan DB dev.
