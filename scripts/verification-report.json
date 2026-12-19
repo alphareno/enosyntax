@@ -1,0 +1,4057 @@
+{
+  "generatedAt": "2026-12-19T09:55:51.487Z",
+  "summary": {
+    "total": 435,
+    "verified": 435,
+    "failed": 0,
+    "excluded": 0
+  },
+  "toolchains": {
+    "javascript": {
+      "image": "node:24-slim",
+      "level": "syntax",
+      "version": "v24.24.0",
+      "digest": "node@sha256:b8ef318092bacd1c39b6c63bd42e4b517f26858d5103f88c9f91bd05a5c7745a"
+    },
+    "typescript": {
+      "image": "node:24-slim",
+      "level": "compile",
+      "version": "Version 5.9.3",
+      "digest": "node@sha256:b8ef318092bacd1c39b6c63bd42e4b517f26858d5103f88c9f91bd05a5c7745a"
+    },
+    "python": {
+      "image": "python:3.13-slim",
+      "level": "syntax",
+      "version": "Python 3.13.18",
+      "digest": "python@sha256:8babce8949bb000dab731bfbba037feafc24364b72a509d4d7ef925dd4ac8fac"
+    },
+    "java": {
+      "image": "eclipse-temurin:21-jdk",
+      "level": "compile",
+      "version": "javac 21.0.13.1",
+      "digest": "eclipse-temurin@sha256:a23dfdaf46f0fed2a5332565fe504fc02cfe0149ca68f6a58722ab96020cf68d"
+    },
+    "go": {
+      "image": "golang:1.24",
+      "level": "compile",
+      "version": "go version go1.24.13 linux/amd64",
+      "digest": "golang@sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804"
+    },
+    "rust": {
+      "image": "rust:1-slim",
+      "level": "compile",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+      "digest": "rust@sha256:b8045c47a5ba54672e6385f68219693b246593369c73d6c77396e464aae9c128"
+    },
+    "ruby": {
+      "image": "ruby:3.4-slim",
+      "level": "syntax",
+      "version": "ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-linux]",
+      "digest": "ruby@sha256:1a732636f9977e8cf9f86e1357e650cc1239b492c3749a27fbeafd50210dae09"
+    },
+    "php": {
+      "image": "php:8.4-cli",
+      "level": "syntax",
+      "version": "PHP 8.4.29 (cli) (built: Dec 17 2026 14:50:12) (NTS)",
+      "digest": "php@sha256:89d4a3c3b982e9d08fa2e470accd23b587623daf7ad34179b1761c39f3fa480d"
+    },
+    "c": {
+      "image": "gcc:14",
+      "level": "compile",
+      "version": "gcc (GCC) 14.4.0",
+      "digest": "gcc@sha256:ae5dd864170e7b0829922d8f25a9bf69443d304ef2b86aef6f86b858a4899779"
+    },
+    "cpp": {
+      "image": "gcc:14",
+      "level": "compile",
+      "version": "g++ (GCC) 14.4.0",
+      "digest": "gcc@sha256:ae5dd864170e7b0829922d8f25a9bf69443d304ef2b86aef6f86b858a4899779"
+    },
+    "csharp": {
+      "image": "mcr.microsoft.com/dotnet/sdk:9.0",
+      "level": "compile",
+      "version": "9.0.321",
+      "digest": "mcr.microsoft.com/dotnet/sdk@sha256:1dfdb27e9c2c345cb598925ccf6b13719ecfebea8467bd4745c23a3c108cdf84"
+    },
+    "kotlin": {
+      "image": "enosyntax-verify-kotlin:2.1.21",
+      "level": "compile",
+      "version": "info: kotlinc-jvm 2.1.21 (JRE 21.0.13.1+2-LTS)"
+    },
+    "swift": {
+      "image": "swift:6.0",
+      "level": "compile",
+      "version": "Swift version 6.0.3 (swift-6.0.3-RELEASE)",
+      "digest": "swift@sha256:2534616661192dcd95b129fa6f6a2b776ec1b3f38e31ef758f20f5b986d4f222"
+    },
+    "solidity": {
+      "image": "ethereum/solc:0.8.28-alpine",
+      "level": "compile",
+      "version": "Version: 0.8.28+commit.7893614a.Linux.g++",
+      "digest": "ethereum/solc@sha256:344fc82c3fa40931fa82c2943eed01dcd2ea954f985f7fa6021682450b05dbe9"
+    },
+    "bash": {
+      "image": "bash:5.2",
+      "level": "syntax",
+      "version": "GNU bash, version 5.2.37(1)-release (x86_64-pc-linux-musl)",
+      "digest": "bash@sha256:9618063e12f983aa9994780f5f01098e79112e1430d764d2cf4544417b78741f"
+    }
+  },
+  "snippets": [
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4d91c8f9d952",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "fd2fee5aa089",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "a892af05e7c9",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "dbb5d1083e59",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "f9de73c2578a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "5fc35a33b8fd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4b98094d6ecb",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "85ef8083c40f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "30be1e4ecb3e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4ca20efd576b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "1f4302a300e5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "aabc405c4bf5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "0d83d9d3ffd0",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "d18803292c01",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "e04c2ab8be86",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "89e99ba59e4e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "b8dea3121386",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4f8787a3cdab",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "c33854fff658",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4682d937c9df",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "b862e80f1a5c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "39165cf4e0f2",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "5d7c62f539e6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "2a8a64673f37",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "4c04a0d61802",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "ed4805f8444b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "bd8ca8ff8dbd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "07cc6b0ee609",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "javascript",
+      "level": "syntax",
+      "codeHash": "cfe6ab89c699",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "d2df1e7ea714",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "f2565575151d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "0173ea35821d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "fe42fa23dcfd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "b5784f27976b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "2d889e288a9b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "7138aacc00f3",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "b40b32ad514c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "7d7b1c6b9fa3",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "229ce0081b76",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "92137e088054",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "e87305295c2f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "8a96d1959956",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "99b7a8ac4fc5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "04d4c244c9e6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "69605ceb62d4",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "42e059ef3083",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "bc6f445b315a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "f3ff2a562d77",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "71edfe9954b4",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "2d0dac6d476c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "4cd5044acdf3",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "23aea181878b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "fd3e993f9d42",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "bb0c5006c4fc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "3f78480d4d2a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "2322f9475845",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "dab7d1637b36",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "typescript",
+      "level": "compile",
+      "codeHash": "ddc3b3e59824",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "771fd20cadc0",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "2372a831764c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "1b0b60b2aa4d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "39be73c95441",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "a7e32928c394",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "6295b19af25d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "0c41eae903e2",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "cd4a9bde5dda",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "7288b48e5717",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "7109fc671fe0",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "d9916213f032",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "060dc405e692",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "06f78b917169",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "7007c0356fcb",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "15b45c19b8c5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "b9f088e744e3",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "62a188e46987",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "6290c32ced23",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "ab8fef27c06e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "600f690f9d42",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "cfc340cc4c6e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "ffbdeb8f410c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "ce121b322a61",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "8b0abb810a8a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "f73e67042bb5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "a53941702a28",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "2e31e9acc0c2",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "41de76ea7b95",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "python",
+      "level": "syntax",
+      "codeHash": "2f7c2476eb4e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "da9eaa0c8fd4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "38611fe8cbee",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "e364d9ec41d5",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "6b65de1a25f6",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "5ed54e4f2917",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "ce602b58b569",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "b7d9b87b2ad2",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "23b7d3f729a0",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "d69885e5b568",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "0fbae432c563",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "e4f626b7e967",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "1483ba21f6d6",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "2630a52201b6",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "0f0cec9bbf1f",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "2baf9bf1987d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "58d87af1d3fd",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "36e4ee4942dc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "b991ad507abb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "f1a8dd9cc9f8",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "a6eead9b25ab",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "1df8f2ee9e31",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "1a1383e936ca",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "ef00a2fc3beb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "1c1185c3729e",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "d5d171ea0e58",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "2581c9232c80",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "02707fffedcb",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "7d78393bbb24",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "java",
+      "level": "compile",
+      "codeHash": "1bd3cbd89ad3",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "8403c503788e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "de4801d63758",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "929e312dfdd1",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "2d3166e99677",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "cbc838bcddca",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "04bf0c0ac78a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "710d381c76c0",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "07e9b956be25",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "4f4cfe71bf15",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "6240ed7aeb02",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "d75a34a4d218",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "da9b45971445",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "05cf94162f48",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "bf15e6dca8da",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "0cc5b9d4f703",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "91f52b2ae9d8",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "5025d83db292",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "c49fee8c9b47",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "26971401cbcc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "65c4fb0afe92",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "a0bf14877b25",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "64144d768b62",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "da0f67516010",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "0bd65c2b75ac",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "c5a8fb9983b7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "f3fe9ee633fb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "00f998e0ba6d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "c690c88ad9c3",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "go",
+      "level": "compile",
+      "codeHash": "be153bd4709e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "faf3dcfde79a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "30f3324d9e2b",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "d4b768cbcd4a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "cc3ce96414de",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "22807d22b88b",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "94baefbecc94",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "be95af50cacc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "014ff013a501",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "cfa07f42273e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "bdbf02db4511",
+      "status": "verified",
+      "variant": "wrapped:main-result"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "87178533a983",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "589f98676dc4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "77ac6f5ce51c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "8d40ea8376b5",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "be2d1d28477c",
+      "status": "verified",
+      "variant": "wrapped:main"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "daf35a511e84",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "bbf7828c1bc9",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "ec44f7526cd3",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "a13302600d63",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "7f71f6f5ed72",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "27b31f5e96fd",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "480af11a312c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "7f915644b917",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "c5f49de28b3b",
+      "status": "verified",
+      "variant": "wrapped:main"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "1f6df80d25d4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "4d10174954fa",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "9db43e3bd90e",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "1c294920ae5a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "rust",
+      "level": "compile",
+      "codeHash": "e4aba422bcba",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "7794c2acddc0",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "e1e97f68efbb",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "578e7829d94f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "daf10481887d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "4f32e5fa8c4c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "fb0528e62f9a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "819ee232f626",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "24211f8fbb4f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "c3502271c383",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "9af839524204",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "0a0d2bcd6784",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "fe0db19e31e6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "5ec3f8be635a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "0414008cbdde",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "548f07b66b99",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "a7678fee9fbd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "a756e887fb5e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "1d8b67b5d099",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "81a6b1b6e32f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "489bc36a136a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "7e627cfc9c9e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "1d02f2095142",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "6477dd9f9d10",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "9e02a1db8970",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "689b985bd232",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "9b07b1e46954",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "6acf5257b4f8",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "c8ad5234bce5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "ruby",
+      "level": "syntax",
+      "codeHash": "541033b0f4e9",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "3cf95c33270b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "89d6f3b43e9b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "3173ab419bd1",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "7cf8f7d0007d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "8c6df62a5e2b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "3e3afb5ec35f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "f9df072dfcbe",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "05619de8fb63",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "af9af4509879",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "0b7db7c11c32",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "267b18a8c30a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "9e451a760185",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "2805dd729683",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "60f0e8d2afb1",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "b918499997fc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "5a778449c8c8",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "3682e5fc5ccc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "1f9a0194b9a8",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "5b02e2577acd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "312bec234988",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "e0b995c67365",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "85529e69ba04",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "80a7cc7c5c6c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "fd73dbd4cea1",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "f35b4f3182ae",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "c73ca7401dc1",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "7f1f5ba2928f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "4a2023ee3d37",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "php",
+      "level": "syntax",
+      "codeHash": "95adc15638b8",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "4a1e533341c7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "5c64e60b4cf4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "97cdbe97224d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "f5a684274a9a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "02a1f58b39a4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "4275e7872f3c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "4fb510809d99",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "03a09d42724b",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "b06044be621c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "c4b9566866e7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "0bfee3bf5cea",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "5269de00ab73",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "0b6971e61630",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "67892a44f6ca",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "f8ecd4912c41",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "9163c31bb5d1",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "ce8fd65e6ebc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "3bc4d04fe4d1",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "03d4fbda20de",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "ce6defdf722c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "b084c88a0cee",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "a3b086084107",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "ff19abbabb4b",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "de75a5d33da0",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "4783835126d2",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "7fa05469a2af",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "b542b9ec32cc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "bc1abefe4528",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "c",
+      "level": "compile",
+      "codeHash": "4bebc1a0e4d8",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "faf367f68863",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "3a8ce5c373ee",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "b1ad2e661166",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "abab7f767074",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "aaf133e198de",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "9be7a591f6fb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "c3a6c465aa20",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "a263d122ff6a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "e679d02af7ed",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "341a91f0313a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "a5f257ba3015",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "028fb04adfc1",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "58972eef58ff",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "7c93a746639b",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "d0c5e4d9d9a4",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "e9e46b99effc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "85233238c1d4",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "99d660d82609",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "7147a9d8cd45",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "0bf7f4e6349e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "b9eb43fdf9df",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "620352721f41",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "350faaf8ebd5",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "4f732f8fa6ad",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "15f3a7fa8677",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "16e3c2047654",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "c8fcd7c8a770",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "b0e26ae97b76",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "cpp",
+      "level": "compile",
+      "codeHash": "f7fbc5da397e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "369eb83c4ed6",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "176348a09cb7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "e7f652be2416",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "82ef8a80a05d",
+      "status": "verified",
+      "variant": "wrapped:class"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "a36d856a4beb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "353494955e25",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "bbd5f4bf2d86",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "fb28c09bf8fb",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "96bb4d895c78",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "c6a76e0d4be1",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "bd9db855578f",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "1e7288a3795f",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "e3925c7bde19",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "89b00a133a20",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "ab88408297ec",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "f316f3224dff",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "2d0cb06997a0",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "2189a4b8e5bd",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "497b274549af",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "ce0c4f12e15f",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "bc75d6c02a68",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "095d34a84d8a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "2de6a7ba6d22",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "0433838f2e33",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "8afa891db035",
+      "status": "verified",
+      "variant": "wrapped:class"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "9e114e2ceb3f",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "a8e2aa9599ff",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "38955f64a58e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "csharp",
+      "level": "compile",
+      "codeHash": "3f9dce461531",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "9b2200d0f64b",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "fa545a7c8d10",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "1b364471666a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "76b5ef435c9d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "8593a20ed13a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "4ae3a0f737cc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "e6bd6a60b212",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "6e766f4b03aa",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "a23abeb07374",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "aa81f177d087",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "403cf5d29127",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "a9d24fe37880",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "b79291997f35",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "8266ae6f64d0",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "86b3a03c0117",
+      "status": "verified",
+      "variant": "wrapped:toplevel"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "09d2350a93b5",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "d3e178f0a385",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "b587dd93b7f3",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "9ac9b22086e8",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "f76d576ce7a3",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "2a75453636a7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "37a0a908841d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "2b23c2a2749e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "7670e3db8eb6",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "748c9cbced8c",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "1f989cdc4777",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:toplevel"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "71244a82a651",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "4286bfe313c2",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "kotlin",
+      "level": "compile",
+      "codeHash": "a51982c377cb",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "fef7ce3df747",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "a62fa9b01455",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "a0a5d1d6d43b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "7aa832d5b26c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "a433c1823f05",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "1179d6e22179",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "eb9a508bdc91",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "fd4bc13279ce",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "f87d65c86594",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "20f9da9ef9bc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "d1b53ad2fbcd",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "12b88555b0bf",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "026286829bdb",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "139d7916ee1e",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "5ef28ba60864",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "aea0f7d78025",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "92c3feac3728",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "c5768531225c",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "f0187162ad7d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "55508023f08e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "a71a5c84de47",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "d3b2fa7a9a04",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "98c5b948ff64",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "d157d7a30e66",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "cad9749902d6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "bd363b91e29d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "44979cc0e2e5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "d061d94a4de6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "swift",
+      "level": "compile",
+      "codeHash": "e8152da58abc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "dca4ab61e021",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "db85392e0c35",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "6d99d4d3a32e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "13ce52363b30",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "98ce5cab71cd",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "8cf66fff0a69",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "f8627566f96e",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "3ce09cf1159e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "6e21496f9b00",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "19fca52fc154",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "9f5fdad01538",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "44e55339b129",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "57ae80cf9b74",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "82cf884f7fe9",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "7405ec73895f",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "a71342216a70",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "fa60c881b101",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "1d21269d9521",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "25dcc80feb07",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "385690f43386",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "c2e5cb95ef2a",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "576bf523621e",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "0119d6cf3efe",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "9c2441abf9d5",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "2ed475cd37cc",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "9a9cfc6eb2b0",
+      "stubbed": true,
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "0c8f48ce5ff7",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "31de1e4b0646",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "solidity",
+      "level": "compile",
+      "codeHash": "622a08c7386d",
+      "status": "verified",
+      "variant": "wrapped:split"
+    },
+    {
+      "slug": "arrays-lists",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "c9e29d3245a6",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "binary-search",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "1258d12aa018",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "bubble-sort",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "f09568df564e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "class-object-basics",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "ba592de92676",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "collection-operations",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "555787e236fc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "duplicate-detection",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "075bf7962fbe",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "exceptions-error-handling",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "630f3b50a606",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "factorial",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "f8ddb55ba535",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "fibonacci",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "267025e3caf7",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "file-io-basics",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "71ab5c83c9e9",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "foreach-iteration",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "5bcdd2c8c787",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "frequency-counting",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "4dde225b72b7",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "functions",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "1e78dee4a6df",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "if-else",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "449fe22a5a48",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "interfaces-protocols",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "fbd06092a26a",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "linear-search",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "e39808f087c0",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "loops",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "83377f6c5e4b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "maps-objects-dictionaries",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "e68bc46de97e",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "matrix-traversal",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "f9491d87f3c9",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "max-min-scan",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "bfa080c2cd4d",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "palindrome-check",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "ab6be1f5b950",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "prefix-sum",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "01b395fccfc5",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "primitive-data-types",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "7b6100e09ebc",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "return-values",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "a8d60a7aaf24",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "reverse-string",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "892aa2ccc35b",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "string-formatting",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "6aaccdf6fdfb",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "switch-match",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "80eb2c7b0168",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "two-sum",
+      "kind": "algorithm",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "67bec6ef1298",
+      "status": "verified",
+      "variant": "as-is"
+    },
+    {
+      "slug": "variables",
+      "kind": "concept",
+      "language": "bash",
+      "level": "syntax",
+      "codeHash": "1647f3969220",
+      "status": "verified",
+      "variant": "as-is"
+    }
+  ]
+}

@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "verify:snippets": "node scripts/verify-snippets.mjs",
     "test": "node scripts/validate-data.mjs && node --test \"scripts/__tests__/*.test.mjs\""
   },
   "dependencies": {
