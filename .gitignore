@@ -52,3 +52,7 @@ __pycache__/
 
 # claude
 /.claude/
+
+# playwright
+/test-results/
+/playwright-report/

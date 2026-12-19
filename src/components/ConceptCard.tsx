@@ -2,8 +2,13 @@ import Link from "next/link";
 import { ArrowRight, BookOpen } from "lucide-react";
 import type { Concept } from "@/data/types";
 
+type ConceptCardData = Pick<
+  Concept,
+  "slug" | "title" | "description" | "difficulty"
+> & { examples: { language: string }[] };
+
 interface ConceptCardProps {
-  concept: Concept;
+  concept: ConceptCardData;
 }
 
 export function ConceptCard({ concept }: ConceptCardProps) {

@@ -1,14 +1,31 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { BookOpen, Code2, Menu, X, Search, Brain } from "lucide-react";
 import { clsx } from "clsx";
+import { isTypingTarget } from "@/lib/dom";
 
 export function Header() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.defaultPrevented || isTypingTarget(e.target)) return;
+      e.preventDefault();
+      if (pathname === "/search") {
+        document.getElementById("search-input")?.focus();
+      } else {
+        router.push("/search");
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [pathname, router]);
 
   const navItems = [
     { href: "/", label: "Home", icon: BookOpen },
@@ -69,6 +86,8 @@ export function Header() {
           </Link>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
             className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 md:hidden"
           >
             {mobileOpen ? (
