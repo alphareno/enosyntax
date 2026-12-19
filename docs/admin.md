@@ -1,6 +1,6 @@
 # Admin dashboard dan slot iklan
 
-Dashboard di `/admin` mengelola slot iklan, pengaturan situs, dan melihat audit log. Situs publik tetap statis dan tetap jalan tanpa database (iklan mati).
+Dashboard di `/admin` mengelola slot iklan, konten (publish, featured, catatan), pengaturan situs, dan melihat audit log. Situs publik tetap statis dan tetap jalan tanpa database (iklan mati).
 
 ## Jalankan lokal
 
@@ -20,6 +20,24 @@ Catatan:
 - Role tambahan (`--role editor`) atau user lain bisa dibuat dari menu Users oleh owner.
 - Test: `npm run test:admin` (unit selalu jalan, test DB jalan bila `TEST_DATABASE_URL` ada, `.env.local` sudah mengisinya).
 - Mengganti skema: ubah `src/lib/db/schema.ts`, jalankan `npm run db:generate`, commit file di `drizzle/`. Migrasi hanya additive.
+
+## Manajemen konten
+
+Menu Content (`/admin/content`) menampilkan semua item (concept dan algorithm) dengan filter teks, tipe, status, dan featured.
+
+- **Publish/unpublish** (editor dan owner): item tak terbit hilang dari daftar, pencarian, sitemap, sidebar, dan link terkait, halamannya 404.
+- **Featured** (hanya owner): tampil di beranda urut menurut angka Order, maksimal 6. Item tak terbit tidak tampil walau featured.
+- **Catatan internal** (editor dan owner): hanya terlihat di admin, tidak pernah di halaman publik, dan isinya tidak masuk audit log.
+- **Verifikasi snippet** per bahasa dibaca dari `scripts/verification-report.json`. Bentuk yang dibaca: `snippets` (atau `results`, `items`, `checks`) berisi `slug`, `kind` (`concept` atau `algorithm`), `language`, `status`. Kalau file belum ada, kolom tampil "no data".
+- Perubahan memanggil `updateTag("content")`. Halaman publik tetap statis dan tampil dengan state baru pada kunjungan berikutnya. Tanpa DB semua item terbit.
+- Setiap perubahan tercatat di audit log: `content.publish`, `content.unpublish`, `content.feature`, `content.unfeature`, `content.note`.
+
+Overview menampilkan jumlah item tak terbit, snippet gagal verifikasi, dan 10 audit terakhir.
+
+## Test
+
+- `npm run test:admin`: unit dan integrasi DB (butuh `TEST_DATABASE_URL`, tanpa itu test DB dilewati).
+- `npm run test:e2e:admin`: Playwright alur admin di browser (project `admin`, butuh Postgres dan `TEST_DATABASE_URL`). Mengosongkan tabel admin di DB uji, jangan arahkan ke DB dev. Di CI job `e2e` memakai service Postgres.
 
 ## Cara kerja iklan
 
@@ -68,5 +86,4 @@ Risiko sisa:
 - Rate limit per akun bisa dipakai untuk mengunci akun target selama 15 menit (hanya kegagalan yang dihitung, tidak ada lockout permanen).
 - IP klien dibaca dari `x-real-ip` atau `x-forwarded-for`. Aman di Vercel. Di self-host tanpa proxy tepercaya, header ini bisa dipalsukan sehingga batas per IP bisa dihindari, batas per akun tetap berlaku.
 - Tidak ada 2FA. Pertimbangkan sebelum menambah banyak user.
-- Layar admin menutup layout publik dengan overlay `fixed` (root layout milik stream lain). Pecah root layout dengan route group untuk memisahkannya sepenuhnya.
 - Perubahan iklan tampil di halaman publik setelah halaman itu dikunjungi lagi (cache per halaman), bukan serentak.
