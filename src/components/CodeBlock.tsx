@@ -10,13 +10,42 @@ interface CodeBlockProps {
   color?: string;
 }
 
+async function copyText(text: string): Promise<boolean> {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Clipboard API ditolak atau tidak ada, coba cara lama.
+  }
+  const area = document.createElement("textarea");
+  area.value = text;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.opacity = "0";
+  document.body.appendChild(area);
+  area.select();
+  try {
+    return document.execCommand("copy");
+  } catch {
+    return false;
+  } finally {
+    area.remove();
+  }
+}
+
 export function CodeBlock({ code, language, color }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
+  const [failed, setFailed] = useState(false);
+
   const handleCopy = async () => {
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    const ok = await copyText(code);
+    setFailed(!ok);
+    setCopied(ok);
+    setTimeout(() => {
+      setCopied(false);
+      setFailed(false);
+    }, ok ? 2000 : 4000);
   };
 
   return (
@@ -32,6 +61,14 @@ export function CodeBlock({ code, language, color }: CodeBlockProps) {
         >
           {language}
         </span>
+        {failed && (
+          <span
+            role="status"
+            className="ml-auto mr-2 text-xs text-red-600 dark:text-red-400"
+          >
+            Couldn&apos;t copy. Select the code and press Ctrl+C.
+          </span>
+        )}
         <button
           onClick={handleCopy}
           className={clsx(
