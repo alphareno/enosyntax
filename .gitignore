@@ -49,3 +49,7 @@ venv/
 __pycache__/
 .next/dev/cache/turbopack/f37fad94/00000241.sst
 
+
+# playwright
+/test-results/
+/playwright-report/
