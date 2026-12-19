@@ -17,7 +17,7 @@ By participating in this project, you agree to abide by our [Code of Conduct](CO
 EnoSyntax has **zero external database or API dependencies**. You can get it running locally in under 2 minutes:
 
 ### Prerequisites
-- **Node.js**: v18 or higher (v20+ recommended)
+- **Node.js**: v24 (see `.nvmrc`)
 - **npm** (or `pnpm` / `yarn`)
 - **Git**
 
