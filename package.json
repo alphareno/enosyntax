@@ -11,7 +11,8 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node scripts/validate-data.mjs"
+    "test": "node scripts/validate-data.mjs",
+    "test:site": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "clsx": "^2.1.1",

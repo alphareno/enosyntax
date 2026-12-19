@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { languages } from "@/data/languages";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -15,12 +17,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "EnoSyntax — Interactive Coding Fundamentals",
-    template: "%s | EnoSyntax",
+    default: `${SITE_NAME}: Interactive Coding Fundamentals`,
+    template: `%s | ${SITE_NAME}`,
   },
   description:
-    "Learn coding fundamentals by comparing syntax across 15+ languages. Variables, loops, functions, algorithms, and more. Built for students, juniors, and working programmers.",
+    `Learn coding fundamentals by comparing syntax across ${languages.length} languages. Variables, loops, functions, algorithms, and more. Built for students, juniors, and working programmers.`,
   keywords: [
     "programming",
     "syntax",
@@ -34,12 +37,13 @@ export const metadata: Metadata = {
     "rust",
     "typescript",
   ],
+  alternates: { canonical: "./" },
   openGraph: {
-    title: "EnoSyntax — Interactive Coding Fundamentals",
-    description:
-      "Compare syntax across 15+ languages. Learn variables, loops, functions, algorithms, and more.",
+    siteName: SITE_NAME,
     type: "website",
+    locale: "en_US",
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
