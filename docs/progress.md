@@ -29,8 +29,8 @@ Sumber: `docs/production-plan.md`. Status: todo / doing / done / blocked. Perbar
 ## Fase 1: Fondasi
 
 - [x] 1.1 Upgrade `next` dan `eslint-config-next` ke >= 16.5.3, `npm audit fix` (done: audit 0 vuln, test+typecheck+lint+build lulus, next 16.5.3)
-- [ ] 1.2 Kunci Node 24 (`engines`, `.nvmrc`), betulkan CONTRIBUTING (todo)
-- [ ] 1.3 Pasang lagi CI (blocked: Q-repo)
+- [x] 1.2 Kunci Node 24 (`engines`, `.nvmrc`), betulkan CONTRIBUTING (done)
+- [x] 1.3 Pasang lagi CI (done, belum teruji di runner GitHub karena belum push)
 
 ## Fase 2: Konten
 
