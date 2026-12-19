@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/Sidebar";
 import { LanguageTabs } from "@/components/LanguageTabs";
 import { InfoBox } from "@/components/InfoBox";
 import NextLink from "next/link";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export function generateStaticParams() {
   return concepts.map((c) => ({ slug: c.slug }));
@@ -42,7 +43,10 @@ export default async function ConceptPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex gap-8">
-        <Sidebar type="concepts" currentSlug={slug} />
+        <div className="hidden w-64 shrink-0 lg:block">
+          <Sidebar type="concepts" currentSlug={slug} />
+          <AdSlot id="sidebar" className="mt-6" />
+        </div>
 
         <article className="min-w-0 flex-1">
           {/* Breadcrumb */}
@@ -108,6 +112,8 @@ export default async function ConceptPage({
             <LanguageTabs examples={concept.examples} />
           </div>
 
+          <AdSlot id="in-content" className="mb-8" />
+
           {/* Related Concepts */}
           {related.length > 0 && (
             <div className="border-t border-zinc-200 pt-8 dark:border-zinc-700">
@@ -129,6 +135,7 @@ export default async function ConceptPage({
           )}
         </article>
       </div>
+      <AdSlot id="footer" className="mt-10" />
     </div>
   );
 }

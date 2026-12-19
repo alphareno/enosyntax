@@ -35,7 +35,7 @@ Akun pertama dibuat lewat CLI (`npm run admin:create`). Owner bisa menambah dan 
 | ID | Lokasi | Ukuran cadangan |
 |----|--------|-----------------|
 | `header-banner` | Atas konten halaman daftar dan beranda | 728x90 |
-| `in-content` | Di antara bagian contoh kode dan "common mistakes" di halaman detail | 336x280 |
+| `in-content` | Di antara contoh kode dan bagian related di halaman detail | 336x280 |
 | `sidebar` | Bawah Sidebar navigasi (desktop saja) | 300x250 |
 | `footer` | Atas footer di halaman konten | 728x90 |
 

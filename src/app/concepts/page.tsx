@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { concepts } from "@/data/concepts";
 import { categories } from "@/data/categories";
 import { ConceptCard } from "@/components/ConceptCard";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata: Metadata = {
   title: "Concepts",
@@ -13,6 +14,7 @@ export default function ConceptsPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <AdSlot id="header-banner" className="mb-8" />
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
           Concepts
@@ -40,6 +42,7 @@ export default function ConceptsPage() {
           </div>
         </section>
       ))}
+      <AdSlot id="footer" className="mt-10" />
     </div>
   );
 }

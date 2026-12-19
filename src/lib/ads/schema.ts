@@ -21,7 +21,7 @@ export const SLOT_META: Record<
   },
   "in-content": {
     label: "In content",
-    where: "Detail pages, between the code examples and common mistakes.",
+    where: "Detail pages, between the code examples and related items.",
     width: 336,
     height: 280,
   },

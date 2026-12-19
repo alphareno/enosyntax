@@ -6,6 +6,7 @@ import { LanguageTabs } from "@/components/LanguageTabs";
 import { InfoBox } from "@/components/InfoBox";
 import { Clock, HardDrive } from "lucide-react";
 import Link from "next/link";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export function generateStaticParams() {
   return algorithms.map((a) => ({ slug: a.slug }));
@@ -41,7 +42,10 @@ export default async function AlgorithmPage({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="flex gap-8">
-        <Sidebar type="algorithms" currentSlug={slug} />
+        <div className="hidden w-64 shrink-0 lg:block">
+          <Sidebar type="algorithms" currentSlug={slug} />
+          <AdSlot id="sidebar" className="mt-6" />
+        </div>
 
         <article className="min-w-0 flex-1">
           {/* Breadcrumb */}
@@ -115,6 +119,8 @@ export default async function AlgorithmPage({
             <LanguageTabs examples={algo.examples} />
           </div>
 
+          <AdSlot id="in-content" className="mb-8" />
+
           {/* Related Algorithms */}
           {related.length > 0 && (
             <div className="border-t border-zinc-200 pt-8 dark:border-zinc-700">
@@ -139,6 +145,7 @@ export default async function AlgorithmPage({
           )}
         </article>
       </div>
+      <AdSlot id="footer" className="mt-10" />
     </div>
   );
 }

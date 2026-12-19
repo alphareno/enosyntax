@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { algorithms } from "@/data/algorithms";
 import { AlgorithmCard } from "@/components/AlgorithmCard";
+import { AdSlot } from "@/components/ads/AdSlot";
 
 export const metadata: Metadata = {
   title: "13 Must-Know Algorithms",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 export default function AlgorithmsPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+      <AdSlot id="header-banner" className="mb-8" />
       <div className="mb-10">
         <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
           13 Must-Know Algorithms
@@ -27,6 +29,7 @@ export default function AlgorithmsPage() {
           <AlgorithmCard key={algo.slug} algorithm={algo} />
         ))}
       </div>
+      <AdSlot id="footer" className="mt-10" />
     </div>
   );
 }
