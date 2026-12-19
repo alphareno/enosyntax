@@ -77,4 +77,5 @@ Stream A (2.1-2.3), B (3.1-3.6), C (4.3, 4.4, 4.6, 4.7), D (admin dan iklan) jal
 
 - Master `abaa03d` dan setelahnya: test 15/15, unit 33/33, e2e publik 54/54, typecheck, lint, build bersih, `npm audit --omit=dev` 0.
 - Tambahan di luar rencana awal: slot iklan, admin (auth, iklan, settings, content, audit), e2e admin, route group (site).
-- Sisa: review OWASP penuh, `npm run db:migrate` untuk `content_overrides`, ukur ulang /search, rename repo GitHub dan GitLab, domain, deploy (5.1 sampai 5.4).
+- Review OWASP selesai (`docs/security-review.md`), admin test 49/49 dan e2e 60/60 dengan Postgres, migrasi `content_overrides` sudah jalan di DB dev.
+- Sisa: ukur ulang /search, rename repo GitHub dan GitLab, domain, deploy (5.1 sampai 5.4).
