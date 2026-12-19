@@ -8,6 +8,8 @@
 //   "frame-src": ["https://googleads.g.doubleclick.net"],
 //   "connect-src": ["https://www.google-analytics.com"],
 
+import { adCspSources } from "./ad-sources.ts";
+
 export type CspDirective =
   | "default-src"
   | "script-src"
@@ -20,7 +22,20 @@ export type CspDirective =
 
 export type CspSources = Partial<Record<CspDirective, string[]>>;
 
-export const EXTRA_SOURCES: CspSources = {};
+// Sumber iklan pihak ketiga hanya masuk CSP kalau ENABLE_AD_CSP=true saat build.
+// Default tertutup: CSP ketat sampai pemilik memilih jaringan iklan.
+function adSources(): CspSources {
+  if (process.env.ENABLE_AD_CSP !== "true") return {};
+  const ad = adCspSources();
+  return {
+    "script-src": ad.script,
+    "frame-src": ad.frame,
+    "img-src": ad.img,
+    "connect-src": ad.connect,
+  };
+}
+
+export const EXTRA_SOURCES: CspSources = adSources();
 
 const BASE_SOURCES: Record<CspDirective, string[]> = {
   "default-src": ["'self'"],

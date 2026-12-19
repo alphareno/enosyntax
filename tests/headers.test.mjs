@@ -52,3 +52,17 @@ test("next.config mematikan X-Powered-By dan memasang headers", () => {
   assert.match(cfg, /poweredByHeader:\s*false/);
   assert.match(cfg, /securityHeaders\(/);
 });
+
+test("sumber iklan tidak masuk CSP tanpa ENABLE_AD_CSP", () => {
+  const csp = buildCsp({ dev: false });
+  assert.ok(!csp.includes("googlesyndication"));
+});
+
+test("ENABLE_AD_CSP=true menambah sumber iklan ke CSP", async () => {
+  process.env.ENABLE_AD_CSP = "true";
+  const mod = await import("../src/lib/csp.ts?ads=on");
+  delete process.env.ENABLE_AD_CSP;
+  const csp = mod.buildCsp({ dev: false });
+  assert.match(csp, /script-src [^;]*https:\/\/pagead2\.googlesyndication\.com/);
+  assert.match(csp, /frame-src [^;]*https:\/\/googleads\.g\.doubleclick\.net/);
+});
