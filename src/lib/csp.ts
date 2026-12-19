@@ -67,7 +67,7 @@ export function securityHeaders({ dev }: { dev: boolean }) {
     { key: "X-Frame-Options", value: "DENY" },
     {
       key: "Permissions-Policy",
-      value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
+      value: "camera=(), microphone=(), geolocation=()",
     },
   ];
   if (!dev) {
