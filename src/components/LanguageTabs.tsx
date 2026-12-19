@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
 import { clsx } from "clsx";
 import { CodeBlock } from "./CodeBlock";
 import { getLanguage } from "@/data/languages";
+import { useLangPref } from "@/lib/language-pref";
 import type { CodeExample } from "@/data/types";
 
 interface LanguageTabsProps {
@@ -12,9 +12,10 @@ interface LanguageTabsProps {
 }
 
 export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
-  const [active, setActive] = useState(
-    defaultLanguage || examples[0]?.language || ""
-  );
+  const [pref, setPref] = useLangPref();
+  const fallback = defaultLanguage || examples[0]?.language || "";
+  const active =
+    pref && examples.some((e) => e.language === pref) ? pref : fallback;
 
   const activeExample = examples.find((e) => e.language === active);
   const lang = getLanguage(active);
@@ -22,14 +23,21 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
   return (
     <div className="space-y-3">
       {/* Tab bar */}
-      <div className="flex flex-wrap gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 dark:border-zinc-700 dark:bg-zinc-900">
+      <div
+        role="tablist"
+        aria-label="Programming language"
+        className="flex flex-wrap gap-1.5 rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+      >
         {examples.map((ex) => {
           const l = getLanguage(ex.language);
           const isActive = ex.language === active;
           return (
             <button
               key={ex.language}
-              onClick={() => setActive(ex.language)}
+              role="tab"
+              aria-selected={isActive}
+              aria-label={l?.name}
+              onClick={() => setPref(ex.language)}
               className={clsx(
                 "flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
                 isActive
@@ -51,7 +59,7 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
 
       {/* Code display */}
       {activeExample && (
-        <div className="space-y-3">
+        <div role="tabpanel" className="space-y-3">
           <CodeBlock
             code={activeExample.code}
             language={lang?.name || active}
