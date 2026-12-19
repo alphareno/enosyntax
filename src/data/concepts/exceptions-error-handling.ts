@@ -160,10 +160,14 @@ class ValidationError extends Exception {
     {
       language: "go",
       code: `// Go uses error values, not exceptions
-result, err := doSomething()
-if err != nil {
-    // handle error
-    return fmt.Errorf("failed: %w", err) // wrap error
+func load() error {
+    result, err := doSomething()
+    if err != nil {
+        // handle error
+        return fmt.Errorf("failed: %w", err) // wrap error
+    }
+    fmt.Println(result)
+    return nil
 }
 
 // Multiple return with error
@@ -185,6 +189,7 @@ func (e *ValidationError) Error() string {
 }
 
 // Errors.Is and Errors.As (Go 1.13+)
+err := load()
 if errors.Is(err, os.ErrNotExist) {
     fmt.Println("File not found")
 }
@@ -419,8 +424,7 @@ val result = try {
 }
 
 // Custom exception
-class ValidationError(val field: String, message: String)
-    : Exception(message)
+class ValidationError(val field: String, message: String) : Exception(message)
 
 // throw is an expression
 val value = input ?: throw IllegalArgumentException("Input required")

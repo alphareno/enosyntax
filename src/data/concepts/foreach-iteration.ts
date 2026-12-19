@@ -188,7 +188,8 @@ for (i, fruit) in fruits.iter().enumerate() {
 }
 
 // Consuming iteration (takes ownership)
-for fruit in fruits {  // fruits is moved
+let owned = fruits.clone();
+for fruit in owned {  // owned is moved
     println!("{}", fruit);
 }
 

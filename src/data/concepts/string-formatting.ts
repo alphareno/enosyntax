@@ -94,7 +94,10 @@ f"{0.856:.1%}"         # "85.6%"`,
     },
     {
       language: "java",
-      code: `// String concatenation
+      code: `String name = "Alice";
+int age = 25;
+
+// String concatenation
 String greeting = "Hello, " + name + "!";
 
 // String.format()
@@ -120,7 +123,10 @@ String result = sb.toString();`,
     },
     {
       language: "go",
-      code: `import "fmt"
+      code: `import (
+    "fmt"
+    "strings"
+)
 
 name := "Alice"
 age := 25
@@ -136,7 +142,7 @@ fmt.Printf("Name: %-10s | Age: %d\\n", name, age)
 // Verbs: %s (string), %d (int), %f (float), %v (any), %T (type)
 fmt.Sprintf("%v", name)      // "Alice"
 fmt.Sprintf("%T", age)       // "int"
-fmt.Sprintf("%+v", struct{}) // with field names
+fmt.Sprintf("%+v", struct{}{}) // with field names
 
 // String concatenation
 greeting := "Hello, " + name + "!"

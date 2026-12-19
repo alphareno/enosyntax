@@ -318,7 +318,7 @@ char c = 'A';
 
 // Reference types
 string name = "Alice";    // immutable
-object obj = anything;    // base type
+object obj = 42;    // base type
 
 // Nullable value types
 int? maybeNull = null;
@@ -411,7 +411,7 @@ bytes32 hash = keccak256("hello");
 bytes1 single = 0xff;
 
 // String (expensive on-chain, avoid if possible)
-string name = "Alice"; // costly to store/manipulate`,
+string memory name = "Alice"; // costly to store/manipulate`,
       notes: "Solidity has no floating-point math. Use fixed-point libraries or work with integer scaled values.",
     },
     {
