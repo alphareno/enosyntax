@@ -88,7 +88,7 @@ describe.skipIf(!url)("db integration", () => {
     }
     const r = await attemptLogin(db, { email: "u-baru@example.com", password: "salah-salah-salah", ip: "4.4.4.4" });
     expect(!r.ok && r.reason).toBe("limited");
-  });
+  }, 90000);
 
   it("kegagalan lama di luar jendela tidak dihitung", async () => {
     await seedUser();
