@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useLayoutEffect, useRef } from "react";
+import Image from "next/image";
 import { clsx } from "clsx";
 import { CodeBlock } from "./CodeBlock";
 import { getLanguage } from "@/data/languages";
-import { useLangPref } from "@/lib/language-pref";
+import { syncLangFromUrl, useLangPref } from "@/lib/language-pref";
 import type { CodeExample } from "@/data/types";
+import type { CodeToken } from "@/lib/highlight";
 
 interface LanguageTabsProps {
-  examples: CodeExample[];
+  examples: (CodeExample & { tokens?: CodeToken[] })[];
   defaultLanguage?: string;
 }
 
@@ -22,6 +24,9 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
   const lang = getLanguage(active);
   const uid = useId();
   const listRef = useRef<HTMLDivElement>(null);
+
+  // Sebelum paint, supaya bahasa bawaan tidak sempat terlihat dulu.
+  useLayoutEffect(syncLangFromUrl, []);
 
   // Geser hanya kontainer tab (bukan halaman) supaya tab aktif terlihat.
   useEffect(() => {
@@ -60,7 +65,7 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
         role="tablist"
         aria-label="Programming language"
         onKeyDown={onKeyDown}
-        className="relative flex gap-1.5 overflow-x-auto rounded-xl border border-zinc-200 bg-zinc-50 p-1.5 dark:border-zinc-700 dark:bg-zinc-900"
+        className="relative flex gap-1.5 overflow-x-auto py-1 pl-0.5 pr-8 max-sm:[mask-image:linear-gradient(to_left,transparent,#000_32px)] max-sm:[scrollbar-width:none] sm:flex-wrap sm:gap-2 sm:p-1"
       >
         {examples.map((ex) => {
           const l = getLanguage(ex.language);
@@ -75,20 +80,18 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setPref(ex.language)}
               className={clsx(
-                "flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium transition-all",
+                "flex h-9 shrink-0 items-center gap-1.5 rounded-full border-2 py-1 pl-1 pr-3 text-[13px] font-semibold transition active:scale-95 sm:h-10 sm:gap-2 sm:pl-1.5 sm:pr-3.5 sm:text-sm",
                 isActive
-                  ? "bg-white text-zinc-900 shadow-sm dark:bg-zinc-800 dark:text-white"
-                  : "text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
+                  ? "border-accent bg-tile text-tile-ink"
+                  : "border-line bg-card text-prose hover:border-accent"
               )}
             >
               {l && (
-                <span
-                  className="h-2 w-2 rounded-full"
-                  style={{ backgroundColor: l.color }}
-                />
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white sm:h-7 sm:w-7">
+                  <Image src={`/languages/${l.id}.svg`} alt="" width={18} height={18} unoptimized />
+                </span>
               )}
-              <span aria-hidden="true">{l?.shortName || ex.language}</span>
-              <span className="sr-only">{l?.name || ex.language}</span>
+              {l?.name || ex.language}
             </button>
           );
         })}
@@ -98,17 +101,19 @@ export function LanguageTabs({ examples, defaultLanguage }: LanguageTabsProps) {
       {activeExample && (
         <div
           role="tabpanel"
+          key={active}
           id={`${uid}-panel`}
           aria-labelledby={`${uid}-tab-${active}`}
-          className="space-y-3"
+          className="fade-in space-y-3"
         >
           <CodeBlock
             code={activeExample.code}
+            tokens={activeExample.tokens}
             language={lang?.name || active}
-            color={lang?.color}
+            info={lang}
           />
           {activeExample.notes && (
-            <div className="rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-800/30 dark:bg-amber-950/30 dark:text-amber-300">
+            <div className="rounded-lg bg-info px-3.5 py-2.5 text-sm leading-[22px] text-ink sm:px-4 sm:py-3 sm:text-base sm:leading-7">
               <span className="font-semibold">Note:</span>{" "}
               {activeExample.notes}
             </div>

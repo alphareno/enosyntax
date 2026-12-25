@@ -1,4 +1,4 @@
-// Jalankan terhadap server yang sudah hidup: SITE_TEST_URL=http://localhost:3300 npm run test:site
+// Jalankan terhadap server yang sudah hidup: SITE_TEST_URL=http://localhost:3300 pnpm test:site
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
@@ -26,6 +26,7 @@ test("sitemap berisi semua halaman", opts, async () => {
   assert.ok(c.length > 0 && a.length > 0);
   for (const s of c) assert.ok(xml.includes(`/concepts/${s}</loc>`), s);
   for (const s of a) assert.ok(xml.includes(`/algorithms/${s}</loc>`), s);
+  assert.equal(xml.match(/\/languages\/[a-z]+<\/loc>/g)?.length, 15);
   assert.ok(!xml.includes("/admin"));
 });
 

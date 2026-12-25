@@ -1,33 +1,129 @@
 @import "tailwindcss";
 
+/* Tema mengikuti tombol di header, bukan setelan OS. Lihat src/lib/theme.ts. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-source-code);
+
+  /* Token situs publik. Nilai terang dan gelap ada di :root, jadi komponen tidak butuh varian dark:. */
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-prose: var(--prose);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-info: var(--info);
+  --color-tile: var(--tile);
+  --color-tile-ink: var(--tile-ink);
+  --color-accent: var(--accent);
+  --color-brand: #7c3aed;
+  --color-brand-dark: #6d28d9;
+  --color-navy: #130b43;
+  --color-navy-soft: #271b72;
+  --color-mint: #5fd9b0;
+  --color-marker: #ffe95c;
+  --color-warn: var(--warn);
+  --color-warn-ink: var(--warn-ink);
+  --color-ok: var(--ok);
+  --color-ok-ink: var(--ok-ink);
+  --color-code: var(--code);
+
+  --shadow-card: var(--card-shadow);
+  --shadow-card-hover: var(--card-shadow-hover);
+  --shadow-btn: 0 4px 6px var(--btn-shadow);
 }
 
+/* Bawaan terang. */
 :root {
-  --background: #ffffff;
+  color-scheme: light;
+  --page: #fbfcfe;
+  --card: #ffffff;
+  --ink: #130b43;
+  --prose: #3f3a5a;
+  --muted: #5c5589;
+  --line: #e1e4f2;
+  --info: #e1ebff;
+  --tile: #ede9fe;
+  --tile-ink: #5b21b6;
+  --accent: #6d28d9;
+  --warn: #fff3e1;
+  --warn-ink: #7a3e00;
+  --ok: #dcf7ec;
+  --ok-ink: #0b5c40;
+  --code: #f7f6fd;
+  --card-shadow: 0 4px 24px rgb(79 114 205 / 0.15);
+  --card-shadow-hover: 0 8px 32px rgb(79 114 205 / 0.28);
+  --btn-shadow: rgb(79 114 205 / 0.4);
+
+  --tok-keyword: #7429e0;
+  --tok-string: #0a6b45;
+  --tok-comment: #645e8c;
+  --tok-constant: #a83a05;
+  --tok-function: #1d4ed8;
+
+  --art-edge: drop-shadow(1.5px 0 0 #fff) drop-shadow(-1.5px 0 0 #fff)
+    drop-shadow(0 1.5px 0 #fff) drop-shadow(0 -1.5px 0 #fff);
+
+  --background: var(--page);
   --foreground: #18181b;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #09090b;
-    --foreground: #fafafa;
-  }
+/* Gelap netral, jadi ungu hanya jadi aksen dan footer tetap menonjol. */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #12131a;
+  --card: #1c1e27;
+  --ink: #f4f4f8;
+  --prose: #cbccd8;
+  --muted: #a5a7b8;
+  --line: #313443;
+  --info: #232a40;
+  --tile: #2b2a3d;
+  --tile-ink: #d3c6ff;
+  --accent: #b9a5ff;
+  --warn: #33260f;
+  --warn-ink: #ffd49a;
+  --ok: #10362b;
+  --ok-ink: #8ff0cd;
+  --code: #15161e;
+  --card-shadow: 0 0 0 1px #2a2d3a, 0 4px 16px rgb(0 0 0 / 0.25);
+  --card-shadow-hover: 0 0 0 1px #6f61b5, 0 8px 28px rgb(0 0 0 / 0.45);
+  --btn-shadow: rgb(0 0 0 / 0.4);
+
+  --tok-keyword: #c7abff;
+  --tok-string: #7ee2b8;
+  --tok-comment: #9a9cb0;
+  --tok-constant: #ffb876;
+  --tok-function: #8fb7ff;
+
+  --foreground: #fafafa;
+}
+
+[data-theme="dark"] .art {
+  filter: var(--art-edge);
+}
+
+/* Garis ilustrasi berwarna navy, jadi di latar gelap diberi tepi putih seperti stiker. */
+.art-edge {
+  filter: var(--art-edge);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Better code block styling */
@@ -38,4 +134,224 @@ pre code {
 /* Selection color */
 ::selection {
   background: rgba(139, 92, 246, 0.2);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+@layer components {
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 1440px;
+    padding-inline: 12px;
+  }
+
+  .h-hero {
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .h-page {
+    font-size: 23px;
+    line-height: 1.3;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .h-section {
+    font-size: 20px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* Paragraf pembuka di bawah judul */
+  .lead {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--prose);
+  }
+
+  .card {
+    border-radius: 8px;
+    background: var(--card);
+    box-shadow: var(--card-shadow);
+  }
+
+  .card-link {
+    transition: box-shadow 180ms ease-out, transform 180ms ease-out;
+  }
+  @media (hover: hover) {
+    .card-link:hover {
+      box-shadow: var(--card-shadow-hover);
+      transform: translateY(-3px);
+    }
+  }
+  .card-link:active {
+    transform: scale(0.985);
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 5px;
+    border: 1px solid;
+    padding: 8px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: 0 4px 6px var(--btn-shadow);
+    transition: background-color 150ms, box-shadow 120ms, transform 120ms;
+  }
+  /* Tombol terasa ditekan: turun dan bayangannya mengecil. */
+  .btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 2px var(--btn-shadow);
+  }
+  .btn-primary {
+    border-color: #130b43;
+    background: #7c3aed;
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: #6d28d9;
+  }
+  .btn-secondary {
+    border-color: var(--accent);
+    background: var(--card);
+    color: var(--accent);
+  }
+  .btn-secondary:hover {
+    background: var(--tile);
+  }
+
+  /* Goresan stabilo di belakang satu kata */
+  .marker {
+    position: relative;
+    z-index: 0;
+    display: inline-block;
+    margin-inline: 0.12em;
+    color: #130b43;
+  }
+  .marker::before {
+    content: "";
+    position: absolute;
+    inset: 0.04em -0.14em;
+    z-index: -1;
+    background: #ffe95c;
+    clip-path: polygon(2% 0, 100% 6%, 98% 100%, 0 92%);
+  }
+
+  /* Pola kotak membulat, bentuk khas EnoSyntax. Memudar ke kiri supaya tidak mengganggu teks. */
+  .pattern {
+    position: relative;
+    z-index: 0;
+  }
+  @media (min-width: 1024px) {
+    .pattern::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      mask-image: linear-gradient(100deg, transparent 40%, #000 75%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cg fill='none' stroke='%237c3aed' stroke-opacity='.14' stroke-width='2'%3E%3Crect x='6' y='6' width='36' height='36' rx='9'/%3E%3Crect x='54' y='54' width='36' height='36' rx='9'/%3E%3C/g%3E%3C/svg%3E");
+    }
+  }
+
+  .tok-keyword {
+    color: var(--tok-keyword);
+  }
+  .tok-string {
+    color: var(--tok-string);
+  }
+  .tok-comment {
+    color: var(--tok-comment);
+  }
+  .tok-constant {
+    color: var(--tok-constant);
+  }
+  .tok-function {
+    color: var(--tok-function);
+  }
+
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 24px;
+    }
+    .lead {
+      font-size: 18px;
+    }
+    .btn {
+      min-height: 48px;
+      font-size: 16px;
+    }
+    .h-hero {
+      font-size: 48px;
+    }
+    .h-page {
+      font-size: 39px;
+      line-height: 48.75px;
+    }
+    .h-section {
+      font-size: 31px;
+      line-height: 43.4px;
+    }
+  }
+}
+
+/* Pergantian tema digambar sendiri oleh toggleTheme, bukan crossfade bawaan browser. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-in {
+    animation: fade-in 180ms ease-out;
+  }
+  .menu-in {
+    animation: menu-in 180ms ease-out;
+  }
+  .pop {
+    animation: pop 260ms ease-out;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0.3;
+  }
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+  }
+  60% {
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-link:hover,
+  .card-link:active,
+  .btn:active {
+    transform: none;
+  }
 }

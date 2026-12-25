@@ -1,92 +1,118 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
-import { Code2, ExternalLink, Heart } from "lucide-react";
+import { Heart } from "lucide-react";
+import enoWave from "@/assets/eno-wave.webp";
+import { Art, Logo, Squiggle } from "./brand";
 import { languages } from "@/data/languages";
 import { MIRROR_URL, REPO_URL } from "@/lib/site";
 
+const linkClass = "text-sm leading-6 sm:text-[15px] font-medium text-[#c8d5ef] underline-offset-4 hover:text-white hover:underline";
+
+function Column({
+  title,
+  className,
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={className}>
+      <h3 className="text-sm sm:text-[15px] font-bold text-white">{title}</h3>
+      <Squiggle className="mt-1.5 text-mint opacity-80" />
+      {children}
+    </div>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-900">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white">
-                <Code2 className="h-4 w-4" />
-              </div>
-              <span className="text-lg font-bold text-zinc-900 dark:text-white">
-                EnoSyntax
-              </span>
+    <footer className="bg-navy text-white">
+      <div className="border-t-8 border-brand bg-gradient-to-b from-navy-soft to-navy">
+        <div className="wrap flex flex-col gap-6 py-9 sm:gap-8 sm:py-12 md:flex-row md:items-center">
+          <div className="flex flex-1 items-center gap-6">
+            <Art src={enoWave} onDark className="hidden w-28 shrink-0 sm:block" />
+            <div>
+              <h2 className="text-xl font-semibold leading-7 sm:text-2xl sm:leading-8">Ready to stop forgetting the basics?</h2>
+              <p className="mt-2 max-w-xl text-[15px] leading-6 text-[#dfe6f7] sm:text-lg sm:leading-7">
+                Pick any concept and see it in your language, then in every other one. Free, no
+                sign-up.
+              </p>
             </div>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-              An interactive coding fundamentals reference. Compare syntax across
-              {languages.length} languages, learn core concepts, and master essential
-              algorithms. Built for students, juniors, and working programmers.
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Link href="/concepts/variables" className="btn btn-primary">
+              Start with variables
+            </Link>
+            <Link
+              href="/concepts"
+              className="btn border-white/40 text-white hover:bg-white/10"
+            >
+              Browse concepts
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <div className="wrap">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-white/20 py-9 sm:gap-y-10 sm:py-12 lg:grid-cols-[1.4fr_0.7fr_0.7fr_2fr]">
+          <div className="col-span-2 sm:col-span-1">
+            <Logo onDark />
+            <p className="mt-3 max-w-xs text-sm leading-6 text-[#c8d5ef]">
+              Compare syntax across {languages.length} languages, learn core concepts, and master
+              essential algorithms.
             </p>
           </div>
 
-          {/* Links */}
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-              Learn
-            </h3>
-            <ul className="mt-3 space-y-2">
-              <li>
-                <Link
-                  href="/concepts"
-                  className="text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-                >
-                  Concepts
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/algorithms"
-                  className="text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-                >
-                  Algorithms
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/search"
-                  className="text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-                >
-                  Search
-                </Link>
-              </li>
+          <Column title="Learn">
+            <ul className="mt-3 space-y-1.5 sm:mt-4 sm:space-y-2.5">
+              {[
+                ["/concepts", "Concepts"],
+                ["/algorithms", "Algorithms"],
+                ["/search", "Search"],
+              ].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className={linkClass}>
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </Column>
 
-          <div>
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-white">
-              Project
-            </h3>
-            <ul className="mt-3 space-y-2">
+          <Column title="Project">
+            <ul className="mt-3 space-y-1.5 sm:mt-4 sm:space-y-2.5">
               {[
                 { label: "GitHub", href: REPO_URL },
                 { label: "GitLab mirror", href: MIRROR_URL },
               ].map((link) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-1.5 text-sm text-zinc-600 hover:text-violet-600 dark:text-zinc-400 dark:hover:text-violet-400"
-                  >
-                    <ExternalLink className="h-3.5 w-3.5" />
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
                     {link.label}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </Column>
+
+          <Column title="Languages" className="col-span-2 sm:col-span-1">
+            <ul className="mt-3 grid grid-cols-3 gap-x-4 gap-y-1.5 sm:mt-4 sm:gap-x-6 sm:gap-y-2.5">
+              {languages.map((l) => (
+                <li key={l.id}>
+                  <Link href={`/languages/${l.id}`} className={linkClass}>
+                    {l.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Column>
         </div>
 
-        <div className="mt-10 flex items-center justify-center gap-1 text-xs text-zinc-500 dark:text-zinc-400">
-          Built with <Heart className="h-3 w-3 fill-red-400 text-red-400" /> for
+        <p className="flex items-center justify-center gap-1.5 border-t border-white/20 py-5 text-[13px] text-[#c8d5ef] sm:py-6 sm:text-sm">
+          Built with <Heart aria-label="love" className="h-3.5 w-3.5 fill-red-400 text-red-400" /> for
           developers everywhere
-        </div>
+        </p>
       </div>
     </footer>
   );

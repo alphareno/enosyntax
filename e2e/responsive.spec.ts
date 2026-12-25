@@ -15,6 +15,7 @@ const paths = [
   "/algorithms",
   "/algorithms/binary-search",
   "/search",
+  "/languages/python",
   "/halaman-tidak-ada",
 ];
 

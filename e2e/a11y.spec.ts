@@ -8,11 +8,16 @@ const pages = [
   "/algorithms",
   "/algorithms/binary-search",
   "/search",
+  "/languages/python",
 ];
 
 for (const scheme of ["light", "dark"] as const) {
   test.describe(`axe ${scheme}`, () => {
-    test.use({ colorScheme: scheme });
+    // Animasi masuk sesaat menurunkan kontras, jadi dimatikan selama axe berjalan.
+    test.use({ contextOptions: { reducedMotion: "reduce" } });
+    test.beforeEach(({ page }) =>
+      page.addInitScript((s) => localStorage.setItem("enosyntax:theme", s), scheme)
+    );
     for (const path of pages) {
       test(`${path} tanpa pelanggaran serious/critical`, async ({ page }) => {
         await page.goto(path);

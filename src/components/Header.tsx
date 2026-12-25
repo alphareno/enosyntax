@@ -3,9 +3,17 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Code2, Menu, X, Search, Brain } from "lucide-react";
+import { Menu, Moon, Search, Sun, X } from "lucide-react";
 import { clsx } from "clsx";
+import { Logo } from "./brand";
 import { isTypingTarget } from "@/lib/dom";
+import { toggleTheme } from "@/lib/theme";
+
+const navItems = [
+  { href: "/concepts", match: "/concepts", label: "Concepts" },
+  { href: "/algorithms", match: "/algorithms", label: "Algorithms" },
+  { href: "/#languages", match: "/languages", label: "Languages" },
+];
 
 export function Header() {
   const pathname = usePathname();
@@ -27,115 +35,87 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKeyDown);
   }, [pathname, router]);
 
-  const navItems = [
-    { href: "/", label: "Home", icon: BookOpen },
-    { href: "/concepts", label: "Concepts", icon: Code2 },
-    { href: "/algorithms", label: "Algorithms", icon: Brain },
-  ];
-
   return (
-    <header className="sticky top-0 z-50 border-b border-zinc-200 bg-white/80 backdrop-blur-lg dark:border-zinc-800 dark:bg-zinc-950/80">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-violet-600 to-indigo-600 text-white">
-            <Code2 className="h-5 w-5" />
-          </div>
-          <span className="text-lg font-bold tracking-tight text-zinc-900 dark:text-white">
-            EnoSyntax
-          </span>
+    <header className="sticky top-0 z-50 border-b border-line bg-card">
+      <div className="wrap flex h-14 items-center gap-8 sm:h-16">
+        <Link href="/" className="text-ink">
+          <Logo />
         </Link>
 
-        {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
+        <nav aria-label="Primary" className="hidden h-full items-center gap-7 md:flex">
           {navItems.map((item) => {
-            const Icon = item.icon;
-            const isActive =
-              item.href === "/"
-                ? pathname === "/"
-                : pathname.startsWith(item.href);
+            const isActive = pathname.startsWith(item.match);
             return (
               <Link
                 key={item.href}
                 href={item.href}
+                aria-current={isActive ? "page" : undefined}
                 className={clsx(
-                  "flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                  "flex h-full items-center border-b-[3px] pt-[3px] text-[15px] font-medium transition-colors",
                   isActive
-                    ? "bg-violet-50 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300"
-                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
+                    ? "border-accent text-accent"
+                    : "border-transparent text-muted hover:text-ink",
                 )}
               >
-                <Icon className="h-4 w-4" />
                 {item.label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Search hint + Mobile toggle */}
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
           <Link
             href="/search"
-            className="hidden items-center gap-2 rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-sm text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-700 sm:flex dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-300"
+            className="flex h-10 items-center gap-2 rounded-[5px] px-2.5 text-[15px] font-medium text-muted transition-colors hover:text-ink sm:border sm:border-line sm:px-3"
           >
-            <Search className="h-3.5 w-3.5" />
-            Search concepts...
-            <kbd className="ml-2 rounded border border-zinc-300 px-1.5 py-0.5 text-[10px] font-medium dark:border-zinc-600">
+            <Search aria-hidden="true" className="h-5 w-5 sm:h-4 sm:w-4" />
+            <span className="sr-only sm:not-sr-only">Search</span>
+            <kbd className="ml-6 hidden rounded border border-line px-1.5 py-0.5 font-mono text-xs sm:inline">
               /
             </kbd>
           </Link>
           <button
+            type="button"
+            onClick={(e) => toggleTheme(e.currentTarget)}
+            aria-label="Toggle dark mode"
+            className="group flex h-10 w-10 items-center justify-center rounded-full text-muted transition-colors hover:bg-tile hover:text-tile-ink"
+          >
+            <Moon
+              aria-hidden="true"
+              className="h-5 w-5 transition-transform motion-safe:group-hover:-rotate-12 dark:hidden"
+            />
+            <Sun
+              aria-hidden="true"
+              className="hidden h-5 w-5 transition-transform motion-safe:group-hover:rotate-45 dark:block"
+            />
+          </button>
+          <button
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            className="rounded-lg p-2 text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 md:hidden"
+            className="-mr-2 rounded-lg p-2 text-ink md:hidden"
           >
-            {mobileOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
+            {mobileOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Nav */}
       {mobileOpen && (
-        <div className="border-t border-zinc-200 bg-white px-4 py-3 dark:border-zinc-800 dark:bg-zinc-950 md:hidden">
-          <nav aria-label="Mobile" className="flex flex-col gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive =
-                item.href === "/"
-                  ? pathname === "/"
-                  : pathname.startsWith(item.href);
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className={clsx(
-                    "flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors",
-                    isActive
-                      ? "bg-violet-50 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300"
-                      : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
-                  )}
-                >
-                  <Icon className="h-4 w-4" />
-                  {item.label}
-                </Link>
-              );
-            })}
+        <nav aria-label="Mobile" className="wrap menu-in flex flex-col border-t border-line py-1.5 md:hidden">
+          {navItems.map((item) => (
             <Link
-              href="/search"
+              key={item.href}
+              href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="flex items-center gap-2 rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800"
+              className={clsx(
+                "rounded-lg px-2 py-2.5 text-[15px] font-medium active:bg-tile",
+                pathname.startsWith(item.match) ? "text-accent" : "text-prose",
+              )}
             >
-              <Search className="h-4 w-4" />
-              Search
+              {item.label}
             </Link>
-          </nav>
-        </div>
+          ))}
+        </nav>
       )}
     </header>
   );

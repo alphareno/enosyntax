@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import { concepts } from "@/data/concepts";
-import { languages } from "@/data/languages";
-import { categories } from "@/data/categories";
-import { ConceptCard } from "@/components/ConceptCard";
 import { AdSlot } from "@/components/ads/AdSlot";
+import { CategoryArt } from "@/components/brand";
+import { TopicBrowser } from "@/components/TopicBrowser";
+import { languages } from "@/data/languages";
 import { getContentState } from "@/lib/content/config";
-import { isPublished, visible } from "@/lib/content/state";
+import { topicGroups } from "@/lib/topics";
 
 export const metadata: Metadata = {
   title: "Concepts",
@@ -13,41 +12,30 @@ export const metadata: Metadata = {
 };
 
 export default async function ConceptsPage() {
-  const state = await getContentState();
-  const shown = visible(state, "concept", concepts);
-  const nonAlgoCategories = categories.filter((c) => c.id !== "algorithms");
+  const groups = topicGroups(await getContentState(), "concept");
+  const total = groups.reduce((n, g) => n + g.items.length, 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-      <AdSlot id="header-banner" className="mb-8" />
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-zinc-900 dark:text-white">
-          Concepts
-        </h1>
-        <p className="mt-2 text-zinc-600 dark:text-zinc-400">
-          {shown.length} programming fundamentals explained with examples in
+    <>
+      <div className="wrap pt-4 empty:hidden">
+        <AdSlot id="header-banner" />
+      </div>
+      <div className="wrap flex flex-col items-center py-6 text-center sm:py-10">
+        <div className="mb-3 flex -space-x-2 sm:mb-4">
+          {groups.map((g) => (
+            <CategoryArt key={g.id} id={g.id} className="w-10 sm:w-14" />
+          ))}
+        </div>
+        <h1 className="h-page">{total} concepts to master</h1>
+        <p className="lead mt-1.5 max-w-2xl sm:mt-2">
+          The building blocks of every program, explained in plain words with examples in{" "}
           {languages.length} languages.
         </p>
       </div>
-
-      {nonAlgoCategories.map((cat) => (
-        <section key={cat.id} id={cat.id} className="mb-12 scroll-mt-20">
-          <h2 className="mb-1 text-xl font-semibold text-zinc-900 dark:text-white">
-            {cat.name}
-          </h2>
-          <p className="mb-5 text-sm text-zinc-600 dark:text-zinc-400">
-            {cat.description}
-          </p>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {cat.concepts.map((slug) => {
-              const concept = concepts.find((c) => c.slug === slug);
-              if (!concept || !isPublished(state, "concept", slug)) return null;
-              return <ConceptCard key={slug} concept={concept} />;
-            })}
-          </div>
-        </section>
-      ))}
-      <AdSlot id="footer" className="mt-10" />
-    </div>
+      <TopicBrowser groups={groups} noun="concepts" />
+      <div className="wrap pb-10 empty:hidden">
+        <AdSlot id="footer" />
+      </div>
+    </>
   );
 }

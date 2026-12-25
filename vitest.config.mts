@@ -3,7 +3,18 @@ import react from "@vitejs/plugin-react";
 import path from "node:path";
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    {
+      // Next mengubah impor gambar menjadi objek berukuran, Vite menjadi string URL.
+      name: "next-static-image",
+      enforce: "pre",
+      load: (id) =>
+        id.endsWith(".webp")
+          ? `export default ${JSON.stringify({ src: "/test.webp", width: 1, height: 1 })}`
+          : null,
+    },
+  ],
   resolve: {
     alias: { "@": path.resolve(import.meta.dirname, "src") },
   },

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { RotateCcw } from "lucide-react";
+import enoConfused from "@/assets/eno-confused.webp";
+import { Art } from "@/components/brand";
 
 // Sengaja tidak menampilkan error.message atau stack. Hanya digest untuk dicocokkan dengan log server.
 export default function Error({
@@ -12,18 +14,16 @@ export default function Error({
   retry: () => void;
 }) {
   return (
-    <div className="mx-auto flex max-w-xl flex-col items-center px-4 py-24 text-center sm:px-6">
-      <p className="text-sm font-semibold text-red-600 dark:text-red-400">
-        Error
-      </p>
-      <h1 className="mt-2 text-3xl font-bold text-zinc-900 dark:text-white">
+    <div className="mx-auto flex max-w-xl flex-col items-center px-3 py-12 sm:py-16 text-center sm:px-6">
+      <Art src={enoConfused} className="w-28" />
+      <h1 className="h-page mt-6">
         Something went wrong
       </h1>
-      <p className="mt-3 text-zinc-600 dark:text-zinc-400">
+      <p className="lead mt-3">
         An unexpected error happened. You can try again or go back home.
       </p>
       {error.digest && (
-        <p className="mt-2 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="mt-2 font-mono text-sm text-muted">
           Ref: {error.digest}
         </p>
       )}
@@ -31,14 +31,14 @@ export default function Error({
         <button
           type="button"
           onClick={() => retry()}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white"
+          className="btn btn-primary"
         >
           <RotateCcw className="h-4 w-4" />
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center justify-center rounded-xl border border-zinc-200 px-5 py-2.5 text-sm font-semibold text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          className="btn btn-secondary"
         >
           Back to home
         </Link>

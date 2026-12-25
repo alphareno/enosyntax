@@ -1,16 +1,23 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Source_Code_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import { languages } from "@/data/languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { themeScript } from "@/lib/theme";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const poppins = localFont({
+  variable: "--font-poppins",
+  src: [
+    { path: "../../public/fonts/poppins.woff2", weight: "400" },
+    { path: "../../public/fonts/poppins-500.woff2", weight: "500" },
+    { path: "../../public/fonts/poppins-600.woff2", weight: "600" },
+    { path: "../../public/fonts/poppins-700.woff2", weight: "700" },
+  ],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const sourceCodePro = Source_Code_Pro({
+  variable: "--font-source-code",
   subsets: ["latin"],
 });
 
@@ -52,8 +59,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-theme="light"
+      suppressHydrationWarning
+      className={`${poppins.variable} ${sourceCodePro.variable} h-full antialiased`}
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
         {children}
       </body>

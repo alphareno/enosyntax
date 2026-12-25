@@ -30,9 +30,19 @@ function writeStorage(id: string | null) {
   }
 }
 
+function readUrl(): string | null {
+  return parseLang(new URLSearchParams(window.location.search).get("lang"));
+}
+
+/** Navigasi client tidak memuat ulang modul ini, jadi ?lang= perlu dibaca lagi saat halaman terpasang. */
+export function syncLangFromUrl() {
+  const fromUrl = readUrl();
+  if (fromUrl) setLangPref(fromUrl);
+}
+
 function init() {
   initialized = true;
-  const fromUrl = parseLang(new URLSearchParams(window.location.search).get("lang"));
+  const fromUrl = readUrl();
   current = fromUrl ?? readStorage();
   if (fromUrl) writeStorage(fromUrl);
 }

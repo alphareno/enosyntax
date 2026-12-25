@@ -3,11 +3,16 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { clsx } from "clsx";
+import { LanguageTile } from "./brand";
+import type { Language } from "@/data/languages";
+import type { CodeToken } from "@/lib/highlight";
 
 interface CodeBlockProps {
   code: string;
+  /** Hasil highlight dari server. Tanpa ini kode tampil polos. */
+  tokens?: CodeToken[];
   language: string;
-  color?: string;
+  info?: Language;
 }
 
 async function copyText(text: string): Promise<boolean> {
@@ -33,7 +38,7 @@ async function copyText(text: string): Promise<boolean> {
   }
 }
 
-export function CodeBlock({ code, language, color }: CodeBlockProps) {
+export function CodeBlock({ code, tokens, language, info }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
 
   const [failed, setFailed] = useState(false);
@@ -49,55 +54,45 @@ export function CodeBlock({ code, language, color }: CodeBlockProps) {
   };
 
   return (
-    <div className="group relative overflow-hidden rounded-xl border border-zinc-200 bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900">
-      {/* Header bar */}
-      <div className="flex items-center justify-between border-b border-zinc-200 bg-zinc-100/80 px-4 py-2 dark:border-zinc-700 dark:bg-zinc-800/80">
-        <span className="flex items-center gap-2 text-xs font-medium text-zinc-700 dark:text-zinc-200">
-          {color && (
-            <span
-              aria-hidden="true"
-              className="h-2 w-2 rounded-full"
-              style={{ backgroundColor: color }}
-            />
-          )}
+    <div className="overflow-hidden rounded-lg border border-line bg-code">
+      <div className="flex items-center justify-between gap-2 border-b border-line bg-card px-3 py-1.5 sm:min-h-14 sm:px-4 sm:py-2">
+        <span className="flex items-center gap-2.5 font-mono text-sm font-semibold sm:gap-3 sm:text-base text-ink">
+          {info && <LanguageTile language={info} size="sm" />}
           {language}
         </span>
         {failed && (
-          <span
-            role="status"
-            className="ml-auto mr-2 text-xs text-red-600 dark:text-red-400"
-          >
+          <span role="status" className="ml-auto text-sm text-red-700 dark:text-red-300">
             Couldn&apos;t copy. Select the code and press Ctrl+C.
           </span>
         )}
         <button
           onClick={handleCopy}
           className={clsx(
-            "flex items-center gap-1.5 rounded-md px-2.5 py-1 text-xs font-medium transition-all",
+            "flex h-9 shrink-0 items-center gap-1.5 rounded-[5px] border px-2.5 text-[13px] font-semibold transition active:scale-95 sm:h-10 sm:gap-2 sm:px-3 sm:text-sm",
             copied
-              ? "bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400"
-              : "text-zinc-600 hover:bg-zinc-200 hover:text-zinc-700 dark:text-zinc-400 dark:hover:bg-zinc-700 dark:hover:text-zinc-300"
+              ? "border-transparent bg-ok text-ok-ink"
+              : "border-line text-accent hover:bg-tile",
           )}
         >
-          {copied ? (
-            <>
-              <Check className="h-3.5 w-3.5" />
-              Copied
-            </>
-          ) : (
-            <>
-              <Copy className="h-3.5 w-3.5" />
-              Copy
-            </>
-          )}
+          {copied ? <Check className="pop h-4 w-4" /> : <Copy className="h-4 w-4" />}
+          {copied ? "Copied" : "Copy"}
         </button>
       </div>
 
-      {/* Code */}
-      <div className="overflow-x-auto">
-        <pre className="p-4 text-sm leading-relaxed">
-          <code className="font-mono text-zinc-800 dark:text-zinc-200">
-            {code}
+      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={`${language} code`}>
+        <pre className="p-3 text-[13px] leading-[21px] sm:p-5 sm:text-[15px] sm:leading-6">
+          <code className="font-mono text-prose">
+            {tokens
+              ? tokens.map((t, i) =>
+                  typeof t === "string" ? (
+                    t
+                  ) : (
+                    <span key={i} className={`tok-${t[1]}`}>
+                      {t[0]}
+                    </span>
+                  ),
+                )
+              : code}
           </code>
         </pre>
       </div>
