@@ -72,3 +72,9 @@ Logo bahasa membuka halaman khusus `/languages/[id]` (15 halaman). Tautan di dal
 - **Warna gelap:** latar netral (`#12131a`, kartu `#1c1e27`). Ungu hanya aksen. Footer navy di kedua tema. Nilai terbaru ada di `globals.css`.
 - **Mobile (di bawah 640px):** padding sisi 12px, artikel tanpa kartu pembungkus, hero 27px, judul halaman 23px, judul bagian 20px, isi 15px, kode 13px.
 - **Interaksi:** tombol turun saat ditekan, ikon dan panah bergerak saat hover, tema berganti dengan lingkaran dari tombol. Semua mati bila `prefers-reduced-motion`.
+
+## Status loading (2026-12-25)
+
+- **Publik:** `NavigationFeedback` menampilkan bar atas (jeda 120ms) dan skeleton halaman tujuan (jeda 350ms), dipicu `onRouterTransitionStart` di `src/instrumentation-client.ts`. Sengaja tanpa `loading.tsx`: di halaman statis itu membuat isi HTML tersembunyi sampai JavaScript jalan.
+- **Admin:** `(panel)/loading.tsx`, dan semua tombol aksi memakai `SubmitButton` yang punya status proses.
+- **Kilau skeleton** memakai satu elemen dengan `transform`. Versi animasi `background-position` per kotak membuat navigasi sekitar dua kali lebih lambat saat CPU sibuk.

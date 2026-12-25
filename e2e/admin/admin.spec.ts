@@ -64,6 +64,22 @@ test.describe("login", () => {
 });
 
 test.describe("owner", () => {
+  test("pindah halaman panel menampilkan skeleton sampai data siap", async ({ page }) => {
+    await signIn(page, OWNER);
+    await page.waitForLoadState("networkidle");
+    await page.route(
+      (url) => url.pathname === "/admin/content" && url.searchParams.has("_rsc"),
+      async (route) => {
+        await new Promise((r) => setTimeout(r, 2000));
+        await route.continue();
+      },
+    );
+    await page.getByRole("link", { name: "Content", exact: true }).click();
+    await expect(page.getByText("Loading page")).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1, name: "Content" })).toBeVisible();
+    await expect(page.getByText("Loading page")).toHaveCount(0);
+  });
+
   test("slot iklan yang diaktifkan tampil di halaman publik", async ({ page }) => {
     await signIn(page, OWNER);
     await page.goto("/admin/ads/header-banner");

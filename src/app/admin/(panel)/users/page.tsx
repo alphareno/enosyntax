@@ -2,7 +2,8 @@ import { asc } from "drizzle-orm";
 import { requireUser } from "@/lib/auth/dal";
 import { requireDb } from "@/lib/db/client";
 import { adminUsers } from "@/lib/db/schema";
-import { Badge, Card, PageTitle, btnGhost } from "../../_components/ui";
+import { Badge, Card, PageTitle } from "../../_components/ui";
+import { SubmitButton } from "../../_components/SubmitButton";
 import { setUserDisabledAction } from "../../_actions/users";
 import { NewUserForm } from "./NewUserForm";
 
@@ -31,9 +32,9 @@ export default async function UsersPage() {
                     <form action={setUserDisabledAction}>
                       <input type="hidden" name="id" value={u.id} />
                       <input type="hidden" name="disabled" value={u.disabled ? "0" : "1"} />
-                      <button type="submit" className={btnGhost}>
+                      <SubmitButton ghost>
                         {u.disabled ? "Enable" : "Disable"}
-                      </button>
+                      </SubmitButton>
                     </form>
                   )}
                 </div>

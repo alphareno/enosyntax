@@ -5,6 +5,7 @@ import { MAX_FEATURED, contentKey, type ContentOverride, type ContentType } from
 import { readSnippetStatuses } from "@/lib/verification";
 import { concepts, algorithms, languages } from "@/data";
 import { Badge, Card, PageTitle, btnGhost, inputCls } from "../../_components/ui";
+import { SubmitButton } from "../../_components/SubmitButton";
 import { setFeaturedAction, setNoteAction, setPublishedAction } from "../../_actions/content";
 
 export const metadata = { title: "Content" };
@@ -122,9 +123,9 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                       <input type="hidden" name="type" value={i.type} />
                       <input type="hidden" name="slug" value={i.slug} />
                       <input type="hidden" name="published" value={i.published ? "0" : "1"} />
-                      <button type="submit" className={btnGhost} aria-label={`${i.published ? "Unpublish" : "Publish"} ${i.title}`}>
+                      <SubmitButton ghost aria-label={`${i.published ? "Unpublish" : "Publish"} ${i.title}`}>
                         {i.published ? "Unpublish" : "Publish"}
-                      </button>
+                      </SubmitButton>
                     </form>
                   </div>
                 </div>
@@ -167,7 +168,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                         <label htmlFor={`order-${id}`} className="mb-1 block text-xs font-medium">Order</label>
                         <input id={`order-${id}`} name="order" type="number" min={1} max={99} defaultValue={i.order ?? ""} className={`${inputCls} w-20`} />
                       </div>
-                      <button type="submit" className={btnGhost} aria-label={`Save featured for ${i.title}`}>Save</button>
+                      <SubmitButton ghost aria-label={`Save featured for ${i.title}`}>Save</SubmitButton>
                     </form>
                   ) : (
                     <p className="text-sm text-zinc-500">Featured: {i.featured ? `yes (#${i.order ?? "-"})` : "no"}</p>
@@ -179,7 +180,7 @@ export default async function ContentPage({ searchParams }: { searchParams: Prom
                       <label htmlFor={`note-${id}`} className="mb-1 block text-xs font-medium">Internal note (admins only)</label>
                       <textarea id={`note-${id}`} name="note" rows={2} maxLength={2000} defaultValue={i.note} className={inputCls} />
                     </div>
-                    <button type="submit" className={btnGhost} aria-label={`Save note for ${i.title}`}>Save</button>
+                    <SubmitButton ghost aria-label={`Save note for ${i.title}`}>Save</SubmitButton>
                   </form>
                 </div>
               </Card>

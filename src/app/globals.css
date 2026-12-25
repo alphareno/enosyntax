@@ -55,6 +55,7 @@
   --ok: #dcf7ec;
   --ok-ink: #0b5c40;
   --code: #f7f6fd;
+  --bone: #e6e8f4;
   --card-shadow: 0 4px 24px rgb(79 114 205 / 0.15);
   --card-shadow-hover: 0 8px 32px rgb(79 114 205 / 0.28);
   --btn-shadow: rgb(79 114 205 / 0.4);
@@ -90,6 +91,7 @@
   --ok: #10362b;
   --ok-ink: #8ff0cd;
   --code: #15161e;
+  --bone: #272a36;
   --card-shadow: 0 0 0 1px #2a2d3a, 0 4px 16px rgb(0 0 0 / 0.25);
   --card-shadow-hover: 0 0 0 1px #6f61b5, 0 8px 28px rgb(0 0 0 / 0.45);
   --btn-shadow: rgb(0 0 0 / 0.4);
@@ -265,6 +267,41 @@ pre code {
     }
   }
 
+  .bone {
+    border-radius: 8px;
+    background: var(--bone);
+  }
+  /* Satu kilau untuk semua kotak, digerakkan dengan transform. Animasi per kotak terbukti memperlambat navigasi. */
+  .bones {
+    position: relative;
+    overflow: hidden;
+  }
+  .bones::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(100deg, transparent 30%, var(--page) 50%, transparent 70%);
+    opacity: 0.6;
+  }
+
+  /* Jeda membuat perpindahan cepat tidak berkedip. Selama jeda, elemen belum menutup apa pun. */
+  .nav-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 70;
+    height: 3px;
+    transform-origin: left;
+    transform: scaleX(0.92);
+    background: linear-gradient(90deg, #7c3aed, #5fd9b0);
+    animation:
+      appear 100ms 120ms backwards,
+      nav-progress 8s cubic-bezier(0.05, 0.7, 0.2, 1) 120ms backwards;
+  }
+  .page-skeleton {
+    animation: appear 180ms 350ms backwards;
+  }
+
   .tok-keyword {
     color: var(--tok-keyword);
   }
@@ -317,6 +354,9 @@ pre code {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .bones::after {
+    animation: sheen 1.6s ease-in-out infinite;
+  }
   .fade-in {
     animation: fade-in 180ms ease-out;
   }
@@ -328,6 +368,22 @@ pre code {
   }
 }
 
+@keyframes appear {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+@keyframes nav-progress {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sheen {
+  to {
+    transform: translateX(100%);
+  }
+}
 @keyframes fade-in {
   from {
     opacity: 0.3;

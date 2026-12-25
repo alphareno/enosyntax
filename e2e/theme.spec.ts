@@ -24,6 +24,7 @@ test.describe("tema", () => {
 
     await page.reload();
     await expect(html(page)).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute("content", "#1c1e27");
     await page.getByRole("link", { name: "Browse concepts" }).first().click();
     await expect(page).toHaveURL(/\/concepts$/);
     await expect(html(page)).toHaveAttribute("data-theme", "dark");

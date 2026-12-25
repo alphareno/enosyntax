@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Code_Pro } from "next/font/google";
 import localFont from "next/font/local";
+import { NavigationFeedback } from "@/components/NavigationFeedback";
 import { languages } from "@/data/languages";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
@@ -67,6 +68,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className="flex min-h-full flex-col bg-background text-foreground">
+        <NavigationFeedback />
         {children}
       </body>
     </html>

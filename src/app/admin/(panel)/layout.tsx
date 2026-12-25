@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/auth/dal";
 import { logoutAction } from "../_actions/auth";
-import { btnGhost } from "../_components/ui";
+import { SubmitButton } from "../_components/SubmitButton";
 
 export const dynamic = "force-dynamic";
 
@@ -40,9 +40,9 @@ export default async function PanelLayout({ children }: { children: React.ReactN
           <p className="break-all">{user.email}</p>
           <p className="mb-3 capitalize">{user.role}</p>
           <form action={logoutAction}>
-            <button type="submit" className={btnGhost}>
+            <SubmitButton ghost pending="Signing out...">
               Sign out
-            </button>
+            </SubmitButton>
           </form>
         </div>
       </aside>
