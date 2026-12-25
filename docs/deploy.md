@@ -5,7 +5,7 @@ Panduan deploy EnoSyntax ke Vercel. Repo utama: <https://github.com/alphareno/en
 ## Prasyarat
 
 - Node.js 24 (`.nvmrc`).
-- `npm test`, `npm run typecheck`, `npm run lint`, dan `npm run build` lolos di lokal atau CI.
+- `pnpm test`, `pnpm typecheck`, `pnpm lint`, dan `pnpm build` lolos di lokal atau CI.
 
 ## Environment variable
 
@@ -34,7 +34,7 @@ curl -sI $BASE/ | grep -iE "content-security-policy|strict-transport|x-content-t
 curl -s $BASE/sitemap.xml | head
 curl -s $BASE/robots.txt
 curl -s -o /dev/null -w "%{http_code}\n" $BASE/tidak-ada   # harus 404
-SITE_TEST_URL=$BASE npm run test:site
+SITE_TEST_URL=$BASE pnpm test:site
 ```
 
 ## Content Security Policy

@@ -1,16 +1,16 @@
 # Postgres lokal untuk admin dashboard. Jalankan:
-#   npm run admin:env && docker compose --env-file .env.local up -d
+#   pnpm admin:env && docker compose --env-file .env.local up -d
 services:
   postgres:
     image: postgres:17-alpine
     container_name: enosyntax-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:?run npm run admin:env}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run npm run admin:env}
+      POSTGRES_USER: ${POSTGRES_USER:?run pnpm admin:env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run pnpm admin:env}
       POSTGRES_DB: ${POSTGRES_DB:-enosyntax}
       APP_DB_USER: ${APP_DB_USER:-enosyntax_app}
-      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run npm run admin:env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?run pnpm admin:env}
     ports:
       - "127.0.0.1:5433:5432"
     volumes:

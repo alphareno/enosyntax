@@ -2,9 +2,9 @@
 
 ## Test
 
-- Unit dan komponen: `npm run test:unit` (Vitest, jsdom, Testing Library). File `src/**/*.test.{ts,tsx}`.
-- E2E: `npm run test:e2e` (Playwright, Chromium, port 3100). Config menjalankan `npm run build && npm run start -p 3100`. Di lokal server yang sudah jalan di 3100 dipakai ulang.
-- `npm test` tetap validator data.
+- Unit dan komponen: `pnpm test:unit` (Vitest, jsdom, Testing Library). File `src/**/*.test.{ts,tsx}`.
+- E2E: `pnpm test:e2e` (Playwright, Chromium, port 3100). Config menjalankan `pnpm build && pnpm start -p 3100`. Di lokal server yang sudah jalan di 3100 dipakai ulang.
+- `pnpm test` tetap validator data.
 - Vitest dipin ke `^4`: vitest 5 meminta `@types/node` >= 22, sedangkan repo masih di `^20`.
 
 ## Search

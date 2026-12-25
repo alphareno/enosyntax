@@ -18,7 +18,7 @@ EnoSyntax has **zero external database or API dependencies**. You can get it run
 
 ### Prerequisites
 - **Node.js**: v24 (see `.nvmrc`)
-- **npm** (or `pnpm` / `yarn`)
+- **pnpm** (versi di `packageManager`)
 - **Git**
 
 ### Steps
@@ -28,10 +28,10 @@ git clone https://github.com/alphareno/enosyntax.git
 cd enosyntax
 
 # 2. Install dependencies
-npm install
+pnpm install
 
 # 3. Start the development server
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser to see your local instance.
@@ -44,13 +44,13 @@ Before submitting any Pull Request, ensure that your changes pass all local veri
 
 ```bash
 # 1. Validate data integrity (checks slugs, categories, language IDs)
-npm test
+pnpm test
 
 # 2. Verify TypeScript types
-npm run typecheck
+pnpm typecheck
 
 # 3. Validate static site production build
-npm run build
+pnpm build
 ```
 
 If all three commands pass with code `0`, your PR is in great shape!
@@ -89,7 +89,7 @@ To add support for a new language (e.g., Dart, Elixir, Lua, Zig):
      },
    ]
    ```
-3. Run `npm test` to verify your language ID matches across all files.
+3. Run `pnpm test` to verify your language ID matches across all files.
 
 ---
 
@@ -122,7 +122,7 @@ To add support for a new language (e.g., Dart, Elixir, Lua, Zig):
    ```
 3. Export your concept in [`src/data/concepts/index.ts`](src/data/concepts/index.ts).
 4. Add your concept slug to the appropriate category array in [`src/data/categories.ts`](src/data/categories.ts).
-5. Run `npm test` and `npm run build`.
+5. Run `pnpm test` and `pnpm build`.
 
 ---
 

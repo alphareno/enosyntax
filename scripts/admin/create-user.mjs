@@ -1,6 +1,6 @@
 // Buat akun admin. Password dibaca dari prompt (tersembunyi) atau env ADMIN_PASSWORD
 // sementara. Tidak pernah dari argumen atau kode.
-//   npm run admin:create -- --email you@example.com [--role owner|editor]
+//   pnpm admin:create --email you@example.com [--role owner|editor]
 import { createInterface } from "node:readline";
 import { Writable } from "node:stream";
 import { parseArgs } from "node:util";

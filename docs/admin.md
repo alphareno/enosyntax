@@ -7,19 +7,19 @@ Dashboard di `/admin` mengelola slot iklan, konten (publish, featured, catatan),
 Butuh Docker dan Node 24.
 
 ```bash
-npm install
-npm run admin:env      # buat .env.local berisi nilai acak (tidak menimpa, tidak mencetak isi)
-npm run db:up          # docker compose: Postgres 17, container enosyntax-postgres, port 5433
-npm run db:migrate     # migrasi Drizzle + hak minimal untuk role runtime
-npm run admin:create -- --email kamu@example.com   # prompt password (min 12 karakter), role owner
-npm run dev            # lalu buka http://localhost:3000/admin
+pnpm install
+pnpm admin:env      # buat .env.local berisi nilai acak (tidak menimpa, tidak mencetak isi)
+pnpm db:up          # docker compose: Postgres 17, container enosyntax-postgres, port 5433
+pnpm db:migrate     # migrasi Drizzle + hak minimal untuk role runtime
+pnpm admin:create --email kamu@example.com   # prompt password (min 12 karakter), role owner
+pnpm dev            # lalu buka http://localhost:3000/admin
 ```
 
 Catatan:
 - Password dibaca dari prompt tersembunyi. Untuk skrip otomatis boleh pakai `ADMIN_PASSWORD` sementara di environment, jangan simpan di file.
 - Role tambahan (`--role editor`) atau user lain bisa dibuat dari menu Users oleh owner.
-- Test: `npm run test:admin` (unit selalu jalan, test DB jalan bila `TEST_DATABASE_URL` ada, `.env.local` sudah mengisinya).
-- Mengganti skema: ubah `src/lib/db/schema.ts`, jalankan `npm run db:generate`, commit file di `drizzle/`. Migrasi hanya additive.
+- Test: `pnpm test:admin` (unit selalu jalan, test DB jalan bila `TEST_DATABASE_URL` ada, `.env.local` sudah mengisinya).
+- Mengganti skema: ubah `src/lib/db/schema.ts`, jalankan `pnpm db:generate`, commit file di `drizzle/`. Migrasi hanya additive.
 
 ## Manajemen konten
 
@@ -36,8 +36,8 @@ Overview menampilkan jumlah item tak terbit, snippet gagal verifikasi, dan 10 au
 
 ## Test
 
-- `npm run test:admin`: unit dan integrasi DB (butuh `TEST_DATABASE_URL`, tanpa itu test DB dilewati).
-- `npm run test:e2e:admin`: Playwright alur admin di browser (project `admin`, butuh Postgres dan `TEST_DATABASE_URL`). Mengosongkan tabel admin di DB uji, jangan arahkan ke DB dev. Di CI job `e2e` memakai service Postgres.
+- `pnpm test:admin`: unit dan integrasi DB (butuh `TEST_DATABASE_URL`, tanpa itu test DB dilewati).
+- `pnpm test:e2e:admin`: Playwright alur admin di browser (project `admin`, butuh Postgres dan `TEST_DATABASE_URL`). Mengosongkan tabel admin di DB uji, jangan arahkan ke DB dev. Di CI job `e2e` memakai service Postgres.
 
 ## Cara kerja iklan
 
@@ -45,7 +45,7 @@ Overview menampilkan jumlah item tak terbit, snippet gagal verifikasi, dan 10 au
 - Slot: `header-banner`, `in-content`, `sidebar`, `footer`. Tambah slot baru di `SLOT_IDS` dan `SLOT_META` (`src/lib/ads/schema.ts`), lalu pasang `<AdSlot>` di halaman.
 - Konfigurasi dibaca lewat `unstable_cache` (tag `ads`, revalidate 300 detik). Simpan di admin memanggil `updateTag("ads")`, jadi kunjungan berikutnya ke tiap halaman membangun ulang dengan konfigurasi baru. Tanpa DB atau saat DB error, hasilnya default: semua slot mati.
 - Provider: `placeholder`, `house` (banner sendiri untuk donasi atau sponsor), `adsense`, dan `script` generik (host harus ada di allowlist).
-- Placeholder default hanya terlihat saat `npm run dev`. Di production slot tampil bila diaktifkan admin.
+- Placeholder default hanya terlihat saat `pnpm dev`. Di production slot tampil bila diaktifkan admin.
 - Ukuran dicadangkan (`min-height`, `max-width`) untuk mencegah layout shift. Script pihak ketiga dimuat `lazyOnload`, dan dilewati bila pengunjung memakai `prefers-reduced-data` atau Save-Data.
 - Link house ad memakai `rel="sponsored noopener noreferrer"`.
 
@@ -57,13 +57,13 @@ Overview menampilkan jumlah item tak terbit, snippet gagal verifikasi, dan 10 au
 
 ## Deploy (Vercel + Postgres terkelola)
 
-1. Buat database di Neon atau Vercel Postgres. Buat dua role: owner (migrasi) dan app (runtime, hak DML saja). Di Neon: role app dibuat dari console, lalu jalankan `npm run db:migrate` dengan `APP_DB_USER` berisi nama role itu supaya grant otomatis diterapkan.
+1. Buat database di Neon atau Vercel Postgres. Buat dua role: owner (migrasi) dan app (runtime, hak DML saja). Di Neon: role app dibuat dari console, lalu jalankan `pnpm db:migrate` dengan `APP_DB_USER` berisi nama role itu supaya grant otomatis diterapkan.
 2. Environment variable di Vercel (isi nilai di dashboard Vercel, jangan di repo):
    - `DATABASE_URL`: koneksi role app (pakai connection pooler).
    - `DATABASE_MIGRATE_URL`: koneksi role owner, hanya untuk menjalankan migrasi dari mesin lokal atau CI.
    - `AD_EXTRA_SCRIPT_HOSTS`: opsional.
-3. Jalankan migrasi dari lokal: `DATABASE_MIGRATE_URL=... APP_DB_USER=... npm run db:migrate`.
-4. Buat akun owner pertama: `DATABASE_MIGRATE_URL=... npm run admin:create -- --email kamu@domain`.
+3. Jalankan migrasi dari lokal: `DATABASE_MIGRATE_URL=... APP_DB_USER=... pnpm db:migrate`.
+4. Buat akun owner pertama: `DATABASE_MIGRATE_URL=... pnpm admin:create --email kamu@domain`.
 5. Deploy. `scripts/verification-report.json` dibaca dari filesystem; kalau tidak ikut ter-deploy, halaman Verification menampilkan kosong.
 
 Env lengkap ada di `.env.admin.example`.

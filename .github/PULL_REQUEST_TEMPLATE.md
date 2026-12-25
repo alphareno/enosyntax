@@ -14,8 +14,8 @@ Fixes / Closes #(issue number)
 ## Pre-flight Checklist
 Before submitting, please ensure:
 - [ ] I have read the [CONTRIBUTING.md](CONTRIBUTING.md) guide.
-- [ ] Data integrity tests pass: `npm test`
-- [ ] TypeScript typechecking passes: `npm run typecheck`
-- [ ] Static site production build succeeds: `npm run build`
+- [ ] Data integrity tests pass: `pnpm test`
+- [ ] TypeScript typechecking passes: `pnpm typecheck`
+- [ ] Static site production build succeeds: `pnpm build`
 - [ ] Code snippets are idiomatic, clean, and tested.
 - [ ] Any new slug is registered in `src/data/categories.ts`.

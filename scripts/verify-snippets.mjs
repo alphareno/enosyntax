@@ -1,6 +1,6 @@
 // Verifikasi snippet per bahasa lewat Docker. Hanya compile atau syntax check,
 // container jalan dengan --network none, batas memory, dan timeout.
-// Pakai: npm run verify:snippets [-- --lang go,rust] [--keep]
+// Pakai: pnpm verify:snippets [--lang go,rust] [--keep]
 import "./lib/ts-loader.mjs";
 import { createHash } from "node:crypto";
 import { spawnSync } from "node:child_process";
@@ -145,7 +145,7 @@ fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 const L = (id) => languages.find((l) => l.id === id)?.name ?? id;
 const md = [];
 md.push("# Verifikasi snippet", "");
-md.push("Laporan dibuat oleh `npm run verify:snippets` (script: `scripts/verify-snippets.mjs`). Data mesin ada di `scripts/verification-report.json`.", "");
+md.push("Laporan dibuat oleh `pnpm verify:snippets` (script: `scripts/verify-snippets.mjs`). Data mesin ada di `scripts/verification-report.json`.", "");
 md.push("Metode: tiap bahasa dicek dalam satu container resmi (`--network none`, memory 6g, timeout per snippet). Kode snippet tidak dijalankan, hanya compile, type check, atau syntax check. Level `compile` berarti type check penuh oleh compiler, `syntax` berarti parser saja (JS, Python, Ruby, PHP, Bash).", "");
 md.push("Fragmen yang tidak berdiri sendiri dibungkus otomatis (kolom Wrapper): `as-is` dicek apa adanya, `wrapped:*` dimasukkan ke main/class/contract dengan import standar ditambahkan. Artinya snippet verified tetap boleh tanpa boilerplate di halaman, selama isinya valid di dalam wrapper.", "");
 const stubbed = merged.filter((r) => r.stubbed).length;

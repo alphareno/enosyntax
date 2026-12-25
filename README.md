@@ -66,10 +66,10 @@ git clone https://github.com/alphareno/enosyntax.git
 cd enosyntax
 
 # 2. Install dependencies
-npm install
+pnpm install
 
 # 3. Start development server
-npm run dev
+pnpm dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
@@ -82,13 +82,13 @@ Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to 
 
 | Command | Description |
 | :--- | :--- |
-| `npm run dev` | Start development server with Turbopack on port 3000 |
-| `npm test` | Run automated data integrity tests (slugs, schemas, language IDs) |
-| `npm run test:site` | Run header and CSP tests. Set `SITE_TEST_URL` to also check a running server (sitemap, robots, 404) |
-| `npm run typecheck` | Run TypeScript compiler typechecking (`tsc --noEmit`) |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run build` | Build static production bundle |
-| `npm start` | Serve production build locally |
+| `pnpm dev` | Start development server with Turbopack on port 3000 |
+| `pnpm test` | Run automated data integrity tests (slugs, schemas, language IDs) |
+| `pnpm test:site` | Run header and CSP tests. Set `SITE_TEST_URL` to also check a running server (sitemap, robots, 404) |
+| `pnpm typecheck` | Run TypeScript compiler typechecking (`tsc --noEmit`) |
+| `pnpm lint` | Run ESLint across the codebase |
+| `pnpm build` | Build static production bundle |
+| `pnpm start` | Serve production build locally |
 
 ---
 
