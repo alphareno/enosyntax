@@ -85,7 +85,7 @@ Optional: copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_SITE_URL` to 
 | `pnpm dev` | Start development server with Turbopack on port 3000 |
 | `pnpm test` | Run automated data integrity tests (slugs, schemas, language IDs) |
 | `pnpm test:site` | Run header and CSP tests. Set `SITE_TEST_URL` to also check a running server (sitemap, robots, 404) |
-| `pnpm typecheck` | Run TypeScript compiler typechecking (`tsc --noEmit`) |
+| `pnpm typecheck` | Run TypeScript compiler typechecking (`next typegen` + `tsc --noEmit`) |
 | `pnpm lint` | Run ESLint across the codebase |
 | `pnpm build` | Build static production bundle |
 | `pnpm start` | Serve production build locally |

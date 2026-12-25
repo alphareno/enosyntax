@@ -136,7 +136,7 @@ test.describe("owner", () => {
     }
     await expectPublic(async () => {
       await page.goto("/");
-      const titles = await page.locator("#featured-heading + div a h3").allTextContents();
+      const titles = await page.getByRole("region", { name: "Featured" }).locator("a h3").allTextContents();
       expect(titles.slice(0, 2)).toEqual(["Variables", "Loops"]);
     });
   });
